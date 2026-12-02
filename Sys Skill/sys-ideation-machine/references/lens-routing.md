@@ -1,0 +1,124 @@
+# Lens Routing & Sub-Agent Pod Matrix
+
+Use this routing matrix during **Phase 0 (Reconnaissance)** to decide which of
+the 31 audit lenses apply to the target repository and how to group them into
+parallel specialist pods.
+
+> **Principle:** Activate every lens that genuinely fits the codebase; skip
+> lenses whose domain does not exist in the repo (documenting skipped lenses in
+> the Executive Dashboard).
+
+---
+
+## 1. Specialist Pod Architecture
+
+Group active lenses into **up to 7 parallel pods** so each sub-agent stays
+focused on one coherent reference file and inspects the most relevant part of
+the codebase:
+
+| Pod | Role Title | Reference File | Contained Lenses | When to Activate |
+| :--- | :--- | :--- | :--- | :--- |
+| **Pod 1** | Architecture & DevEx Auditor | `references/lenses/core-architecture.md` | `:gsysarchitect`, `:gsysrefactor`, `:gsysfsd`, `:gsyscontext` | **Always** (universal). Skip `:gsysfsd` on tiny single-file scripts or pure backend CLIs where feature-slicing doesn't fit. |
+| **Pod 2** | Security & Quality Auditor | `references/lenses/security-quality.md` | `:gsyssecurity`, `:gsysqa`, `:gsysaitest` | **Always** (universal). |
+| **Pod 3** | Product, UX & Visual Auditor | `references/lenses/ux-product-design.md` | `:gsysuxui`, `:gsysvisual`, `:gsysuxflows` (`:gsysjourneys`), `:gsysonboarding` (`:gsysftue`), `:gsysfriction`, `:gsysaccess`, `:gsysmotion` | Any repo with a **user-facing UI** (web app, mobile app, desktop app, browser extension popup/options). Split into **Pod 3A (UX/Flows/Onboarding/Friction)** and **Pod 3B (Visual/A11y/Motion)** in `deep` mode or large UI repos. |
+| **Pod 4** | Web Performance, Growth & Offline Auditor | `references/lenses/web-performance-growth.md` | `:gsysperformance`, `:gsysseo`, `:gsysanalytics`, `:gsysoffline` | Activate per-signal: `:gsysperformance` for any web/client UI; `:gsysseo` for public websites/SSR/SSG/marketing pages; `:gsysanalytics` when telemetry/events or growth funnels exist; `:gsysoffline` for PWAs, mobile apps, local-first apps, or apps using IndexedDB/SQLite/Service Workers. |
+| **Pod 5** | Backend, Data & DevOps Auditor | `references/lenses/backend-data-cloud.md` | `:gsysbackend`, `:gsysdata`, `:gsysdevops` | Activate per-signal: `:gsysbackend` if API routes/servers exist; `:gsysdata` if SQL/ORM/NoSQL/schema/migrations exist; `:gsysdevops` if Docker, K8s, Terraform, cloud configs, or deployment pipelines exist. |
+| **Pod 6** | Stack & AI Specialist Auditor | `references/lenses/specialized-stacks.md` *(Section A)* | `:gsysredux`, `:gsysfastapi`, `:gsysmonorepo`, `:gsysagent` | Activate **strictly by repo signal** (see Section 2). |
+| **Pod 7** | Platform & Compute Specialist Auditor | `references/lenses/specialized-stacks.md` *(Section B)* | `:gcapacitor`, `:gsysapple`, `:gsysandroid`, `:gsysextension`, `:gsyswasm`, `:gsyswebgl` (`:gsysfx`) | Activate **strictly by repo signal** (see Section 2). |
+
+*Note: If a pod has 0 active lenses after signal detection, do NOT spawn that pod. If Pod 6 and Pod 7 only have 1 active lens each, you may combine them into a single Specialist Pod.*
+
+---
+
+## 2. Numbered Interactive Menu & Signal Detection Table
+
+Every lens has a fixed menu number (`[1]`–`[31]`). During **Phase 0.5**, present
+the menu using these exact numbers and mark every lens matched by repo signals
+with `★`.
+
+### Interactive Menu Template (Present to User in Phase 0.5)
+
+```markdown
+### Repo Fingerprint (Quick Recon)
+- **Detected:** <app type & primary stack>
+- **Output Path:** `ideation/ideas-backlog.md`
+
+### Choose Which Lenses to Run
+- **`[0]` AI-Suggested Set ★ (Recommended):** `<comma-separated matched numbers & short names>`
+- **`[Q]` Quick 80/20 Scan:** Core 3 pods only (fastest)
+- **`[A]` All Applicable (Deep):** Every relevant lens at max depth
+
+**Architecture & DevEx (Pod 1):**
+`[1]` Architecture (`:gsysarchitect`) | `[2]` Refactor & Tech Debt (`:gsysrefactor`) | `[3]` Feature-Sliced Design (`:gsysfsd`) | `[4]` Agent Context & ADRs (`:gsyscontext`)
+
+**Security & Quality (Pod 2):**
+`[5]` App Security (`:gsyssecurity`) | `[6]` QA & CI/CD (`:gsysqa`) | `[7]` AI-Native TDD Harness (`:gsysaitest`)
+
+**Product, UX & Visual (Pod 3):**
+`[8]` UX/UI Cognitive Ergonomics (`:gsysuxui`) | `[9]` Design System & Visual (`:gsysvisual`) | `[10]` User Flows & Journeys (`:gsysuxflows`) | `[11]` Onboarding & FTUE (`:gsysonboarding`) | `[12]` Support & Friction Deflection (`:gsysfriction`) | `[13]` Accessibility / WCAG (`:gsysaccess`) | `[14]` Motion & Spatial UI (`:gsysmotion`)
+
+**Web Performance, Growth & Offline (Pod 4):**
+`[15]` Core Web Vitals & Perf (`:gsysperformance`) | `[16]` Technical SEO (`:gsysseo`) | `[17]` Telemetry & Analytics (`:gsysanalytics`) | `[18]` Offline-First & Sync (`:gsysoffline`)
+
+**Backend, Data & Cloud (Pod 5):**
+`[19]` Backend & API Design (`:gsysbackend`) | `[20]` Database & Queries (`:gsysdata`) | `[21]` Cloud Infra & DevSecOps (`:gsysdevops`)
+
+**Stack & AI Specialists (Pod 6):**
+`[22]` Redux Toolkit (`:gsysredux`) | `[23]` FastAPI & Async Python (`:gsysfastapi`) | `[24]` Monorepo / Turborepo (`:gsysmonorepo`) | `[25]` AI Systems, RAG & LLMs (`:gsysagent`)
+
+**Platform & Compute Specialists (Pod 7):**
+`[26]` Capacitor Cross-Platform (`:gcapacitor`) | `[27]` iOS & App Store (`:gsysapple`) | `[28]` Android & Play Store (`:gsysandroid`) | `[29]` Browser Extension MV3 (`:gsysextension`) | `[30]` WebAssembly (`:gsyswasm`) | `[31]` WebGL & Shaders (`:gsyswebgl`)
+
+> *(Mark matched lenses inline with `★`, e.g., `[8] ★ UX/UI`)*
+>
+> **Reply with:** `0` (AI-suggested), `Q` (quick), `A` (all applicable), numbers like `1, 8, 15`, or modifiers like `0 + 16 - 14`.
+```
+
+### Automatic Signal Detection Table
+
+Check these concrete repository signals during Phase 0:
+
+| # | Lens | Original Trigger | ID Prefixes | Repo Signals That Activate This Lens (`★`) |
+| :--- | :--- | :--- | :--- | :--- |
+| **1** | **AI-Native Architecture** | `:gsysarchitect` | `AIDEV`, `ARCH`, `SCALE`, `GUARD` | Always active. |
+| **2** | **Legacy Rescue & Refactor** | `:gsysrefactor` | `DECOUP`, `DCE`, `MIG`, `SAFE` | Always active (especially repos with files >400 LOC, TODOs, mixed patterns, or legacy deps). |
+| **3** | **Feature-Sliced Design** | `:gsysfsd` | `FSD`, `TOK`, `BARREL` | Multi-feature frontend or full-stack repos with role-based folders (`components/`, `hooks/`, `utils/`, `services/`). |
+| **4** | **Embedded Agent Context** | `:gsyscontext` | `CTX`, `ADR`, `DOC` | Always active (checks `AGENTS.md`, `.cursorrules`, `docs/adr/`, TSDoc/Zod descriptions). |
+| **5** | **Application Security** | `:gsyssecurity` | `VULN`, `AUTH`, `CRYPT`, `DEF` | Always active. |
+| **6** | **QA & CI/CD Pipelines** | `:gsysqa` | `UNIT`, `E2E`, `CI`, `QA` | Always active. |
+| **7** | **AI-Native TDD Harness** | `:gsysaitest` | `TDD`, `PURE`, `HARN` | Always active. |
+| **8** | **UX/UI Cognitive Ergonomics** | `:gsysuxui` | `COG`, `INT`, `UI`, `DEL` | Any interactive UI (`src/components`, `.tsx`, `.jsx`, `.vue`, `.svelte`, `.html`, SwiftUI, etc.). |
+| **9** | **Design System & Visual** | `:gsysvisual` | `SYS`, `AESTH`, `LAY` | Any UI with CSS/Tailwind/SCSS/styled-components/design tokens. |
+| **10** | **User Journeys & Flows** | `:gsysuxflows` / `:gsysjourneys` | `FLOW`, `JRN`, `EDGE` | Multi-screen or multi-step interactive apps (routing, modals, wizards, dashboards). |
+| **11** | **Onboarding & FTUE** | `:gsysonboarding` / `:gsysftue` | `CORE`, `WIZ`, `HABIT` | End-user products with signup, first-run setup, dashboards, or empty states. |
+| **12** | **Support & Friction Deflection** | `:gsysfriction` | `ERR`, `HELP`, `BUG` | Any user-facing app with forms, error boundaries, toasts, or API error handling. |
+| **13** | **Accessibility (a11y)** | `:gsysaccess` | `NAV`, `SR`, `VIS`, `A11Y` | Any user-facing web/mobile/extension UI. |
+| **14** | **Motion & Spatial UI** | `:gsysmotion` | `MOT`, `SPAT`, `SENS` | Interactive UIs, especially with `framer-motion`, `gsap`, `reanimated`, CSS animations, or haptics. |
+| **15** | **Core Web Vitals & Perf** | `:gsysperformance` | `CWV`, `NET`, `REND`, `RES` | Any web frontend, SPA, SSR app, or browser-rendered UI. |
+| **16** | **Technical SEO** | `:gsysseo` | `CRAWL`, `SCHEMA`, `ONPG` | Public-facing websites, blogs, landing pages, Next.js/Astro/Nuxt/Remix/HTML sites. Skip for private internal tools or local-only apps. |
+| **17** | **Product Telemetry & Analytics** | `:gsysanalytics` | `TAX`, `PIPE`, `PRIV`, `OBS` | Presence of PostHog, Segment, Mixpanel, GA4, Amplitude, Plausible, or custom event tracking—or growth-oriented SaaS/consumer apps. |
+| **18** | **Offline-First & Sync** | `:gsysoffline` | `LOC`, `SYNC`, `SW` | PWAs, Service Workers, IndexedDB/Dexie/RxDB/SQLite/WatermelonDB, Capacitor mobile apps, or local-first apps. |
+| **19** | **Backend & API Design** | `:gsysbackend` | `API`, `MID`, `TOPO` | Express, Fastify, NestJS, Hono, Next.js API routes, tRPC, GraphQL, Go/Rust/Python HTTP servers. |
+| **20** | **Database & Queries** | `:gsysdata` | `SCHEMA`, `QUERY`, `DBSCALE`, `CACHE` | Prisma, Drizzle, SQLAlchemy, TypeORM, Supabase, SQL migrations, Postgres/MySQL/SQLite/MongoDB/Redis. |
+| **21** | **Cloud Infra & DevSecOps** | `:gsysdevops` | `IAC`, `DOCKER`, `DEVSEC`, `FINOPS` | `Dockerfile`, `docker-compose`, Terraform/OpenTofu, K8s/Helm, Vercel/Netlify/Fly/Cloudflare configs, `.github/workflows`. |
+| **22** | **Redux Toolkit (RTK)** | `:gsysredux` | `RTKQ`, `MEMO`, `STORE`, `TS` | `@reduxjs/toolkit`, `redux`, `react-redux`, `redux-saga`, or `redux-thunk` in dependencies. |
+| **23** | **FastAPI & Async Python** | `:gsysfastapi` | `FAST`, `PYD`, `ASYNC`, `TOOL` | `fastapi`, `pydantic`, `uvicorn`, `starlette`, or `sqlalchemy` in `pyproject.toml`/`requirements.txt`. |
+| **24** | **Monorepo Architecture** | `:gsysmonorepo` | `MONO`, `PKG`, `TURBO` | `turbo.json`, `nx.json`, `pnpm-workspace.yaml`, `lerna.json`, or `workspaces` in `package.json`. |
+| **25** | **AI Systems, RAG & LLMs** | `:gsysagent` | `RAG`, `PRMPT`, `AGENT`, `LLMOPS` | `openai`, `@google/genai`, `anthropic`, `ai` (Vercel AI SDK), `langchain`, `llamaindex`, vector DBs, or prompt templates. |
+| **26** | **Capacitor Cross-Platform** | `:gcapacitor` | `CAP`, `MOBUI`, `CAPBLD` | `@capacitor/core`, `capacitor.config.*`, or hybrid web-to-mobile wrapper setup. |
+| **27** | **iOS & App Store Readiness** | `:gsysapple` | `IOSUX`, `REJV`, `APL` | `ios/` directory, `Info.plist`, Xcode project, SwiftUI, or Capacitor targeting iOS. |
+| **28** | **Android & Play Store** | `:gsysandroid` | `DROID`, `PLAY`, `MD3` | `android/` directory, `AndroidManifest.xml`, Gradle, Kotlin, or Capacitor targeting Android. |
+| **29** | **Browser Extension (MV3)** | `:gsysextension` | `MV3`, `MSG`, `DOM`, `EXTSEC` | `manifest.json` with `manifest_version`, `chrome.*` / `browser.*` APIs, content scripts, or background service workers. |
+| **30** | **WebAssembly (WASM)** | `:gsyswasm` | `COMP`, `MEM`, `WASMBLD` | `.wasm` files, `wasm-pack`, `wasm-bindgen`, Rust/Zig/C++ compute modules, `SharedArrayBuffer`, or heavy CPU-bound JS loops. |
+| **31** | **WebGL, 3D & Shaders** | `:gsyswebgl` / `:gsysfx` | `VFX`, `GPU`, `IX` | `three`, `@react-three/fiber`, `babylonjs`, `pixi.js`, `.glsl`/`.vert`/`.frag` shaders, or WebGL/WebGPU canvas pipelines. |
+
+---
+
+## 3. Mode Budget Guidelines
+
+| Mode | Active Pods | Ideas per Active Lens | Target Total Backlog Size (Post-Dedup) |
+| :--- | :--- | :--- | :--- |
+| **`quick`** | 3 core pods | 2–4 highest-leverage ideas | ~15–25 ideas |
+| **`standard`** | All matched pods (typically 4–6) | 3–5 high-leverage ideas | ~30–55 ideas |
+| **`deep`** | All matched pods (split large UI pod into 3A + 3B) | 5–8 ideas | ~55–90 ideas |
+| **`focused`** | Only requested pods/lenses | 5–8 ideas per requested lens | ~15–40 ideas |

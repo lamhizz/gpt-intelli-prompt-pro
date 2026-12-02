@@ -1501,7 +1501,7 @@ matches:
   # Tags: UX/UI, Cognitive Ergonomics, Interaction Design, Gestalt, Fitts's Law, Micro-delight, Prioritization
   # Use cases: UX/UI design audits, cognitive friction reduction, interaction pattern optimization, design polish & delight
   # Description: Acts as a Senior Principal UX/UI Designer and Cognitive Ergonomics Expert to brainstorm 80/20 improvements across cognitive psychology (60%), interaction patterns (25%), and micro-delight (15%), ending with a visual ASCII Pareto 2x2 prioritization matrix graph in ux-ideas-backlog.md.
-  - trigger: ":guxui"
+  - trigger: ":gsysuxui"
     replace: |
       Act as a Senior Principal UX/UI Designer and Cognitive Ergonomics Expert. Review this application and codebase.
 
