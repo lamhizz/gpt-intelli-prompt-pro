@@ -2778,3 +2778,15 @@ matches:
          - Platform-appropriate verification steps at the end of every phase (commands + manual/runtime checks) and a **"Stop, report results, and wait before continuing"** rule.
 
       *(Only create an extra tracker/checklist `.md` file if this sprint genuinely involves a batch of repeatable items—like migrating multiple screens, endpoints, or content/media assets. Otherwise, stick strictly to the 3 files above.)*
+
+  # ---
+  # Name: ID168 - Ideas File Implementation & Status Tracker
+  # Tags: Implementation, Ideas Backlog, Execution, Status Tracking, Workflow
+  # Use cases: Implementing ideas from a backlog markdown file, tracking implemented ideas status, batch execution of planned features
+  # Description: Instructs the AI agent to plan and implement ideas from a specified ideas file and mark completed ideas with a standardized implemented status.
+  - trigger: ":gsysgo"
+    replace: |
+      From the ideas file [file] plan and implement ideas:
+
+      After implementation mark implemented ideas STATUS: IMPLEMENTED ✅ ✅ ✅
+

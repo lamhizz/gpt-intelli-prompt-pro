@@ -304,6 +304,7 @@ These snippets apply specific analytical or design frameworks (like Double Diamo
 | `:gsysmotion` | ID165 | Motion Architecture & Spatial UI Micro-Interactions Audit | Motion Design, Spatial UI, Micro-Interactions, Spring Physics, Framer Motion, Reanimated, Haptics, 60fps, Prioritization | Motion design audit, physics-based spring tuning, spatial layout transitions, sensory haptic synchronization, UI jank elimination |
 | `:gsyswebgl` / `:gsysfx` | ID166 | WebGL, 3D Graphics & Creative Shader Optimization | WebGL, Three.js, Shaders, GLSL, R3F, Creative Coding, 3D Graphics, GPU Optimization, Prioritization | WebGL performance audit, custom GLSL shader implementation, 3D memory leak cleanup, draw call optimization, canvas-to-DOM integration |
 | `:gsyschatplan` | ID167 | AI-Coding-Agent-Led Implementation & Sprint Convergence Plan | Implementation Plan, AI Coding Agents, AGENTS.md, Spec, Playbook, Multi-Phase, Clarification, Workflow | Converging chat discussions into an implementation package, generating AGENTS.md, writing standalone specs, multi-phase agent prompt playbooks |
+| `:gsysgo` | ID168 | Ideas File Implementation & Status Tracker | Implementation, Ideas Backlog, Execution, Status Tracking, Workflow | Implementing ideas from a backlog markdown file, tracking implemented ideas status, batch execution of planned features |
 
 ---
 
