@@ -1,6 +1,6 @@
 # Sys Ideation Machine — AI Agent Skill
 
-Turns all **32 `gsys..` Espanso prompt expansions** (`ID136`–`ID167`, including sister lens `:gcapacitor` `ID149`) from `gpt-intelli-prompt-pro.yml` into a single, coordinated, multi-agent **AI coding agent skill**.
+Turns all **36 `gsys..` Espanso prompt expansions** (`ID136`–`ID167`, `ID169`–`ID172`, including sister lens `:gcapacitor` `ID149`) from `gpt-intelli-prompt-pro.yml` into a single, coordinated, multi-agent **AI coding agent skill**.
 
 Instead of firing 10–15 separate prompts and juggling overlapping `*-ideas-backlog.md` files in your repo root, the skill automatically fingerprints your repository, shows you an **interactive numbered lens menu** (with an **AI-Suggested Set `[0]`** marked `★`), dispatches **parallel read-only sub-agent pods** for only your chosen lenses, deduplicates and resolves cross-domain trade-offs, and outputs **one unified, Pareto-prioritized `ideation/ideas-backlog.md`**—complete with a unified `AGENTS.md`/`.cursorrules` starter pack and an optional **Sprint Convergence handoff** (`:gsyschatplan`).
 
@@ -21,10 +21,10 @@ Sys Skill/
         └── lenses/
             ├── core-architecture.md       # :gsysarchitect, :gsysrefactor, :gsysfsd, :gsyscontext
             ├── security-quality.md        # :gsyssecurity, :gsysqa, :gsysaitest
-            ├── ux-product-design.md       # :gsysuxui, :gsysvisual, :gsysuxflows, :gsysonboarding, :gsysfriction, :gsysaccess, :gsysmotion
+            ├── ux-product-design.md       # :gsysuxui, :gsysvisual, :gsysuxflows, :gsysonboarding, :gsysfriction, :gsysaccess, :gsysmotion, :gsysucd
             ├── web-performance-growth.md  # :gsysperformance, :gsysseo, :gsysanalytics, :gsysoffline
             ├── backend-data-cloud.md      # :gsysbackend, :gsysdata, :gsysdevops
-            └── specialized-stacks.md      # :gsysredux, :gsysfastapi, :gsysmonorepo, :gsysagent, :gcapacitor, :gsysapple, :gsysandroid, :gsysextension, :gsyswasm, :gsyswebgl
+            └── specialized-stacks.md      # :gsysredux, :gsysfastapi, :gsysmonorepo, :gsysagent, :gcapacitor, :gsysapple, :gsysandroid, :gsysextension, :gsyswasm, :gsyswebgl, :gsys-apple-sensors, :gsys-apple-intelligence, :gsys-apple-surfaces
 ```
 
 ---
@@ -43,11 +43,11 @@ Phase 0.5: Interactive Numbered Menu (Pause & Confirm)
 Phase 1: Parallel Specialist Sub-Agent Pods (Read-Only)
    ├── Pod 1: Architecture, Refactor, FSD & Agent Context
    ├── Pod 2: Security, QA & AI-Native TDD Harness
-   ├── Pod 3: UX, Flows, Onboarding, Friction, Visual, A11y & Motion
+   ├── Pod 3: UX, UCD, Flows, Onboarding, Friction, Visual, A11y & Motion
    ├── Pod 4: Core Web Vitals, SEO, Telemetry & Offline-First
    ├── Pod 5: Backend API, Database & Cloud DevSecOps
    ├── Pod 6: Stack & AI Specialists (Redux, FastAPI, Monorepo, LLM/RAG)
-   └── Pod 7: Platform & Compute Specialists (Capacitor, iOS, Android, MV3, WASM, WebGL)
+   └── Pod 7: Platform & Compute Specialists (Capacitor, iOS, Apple Sensors/AI/Surfaces, Android, MV3, WASM, WebGL)
    │  (Falls back cleanly to sequential pod passes if sub-agents aren't available)
    ▼
 Phase 2: Cross-Lens Synthesis, Deduplication & Conflict Resolution
@@ -93,7 +93,7 @@ cp -R "Sys Skill/sys-ideation-machine" /path/to/your-project/.agents/skills/sys-
 
 Once installed, open any repository in your AI coding agent and prompt:
 
-- **Interactive menu (default — shows AI-Suggested Set `[0]` + numbered list `[1]`–`[31]`):**
+- **Interactive menu (default — shows AI-Suggested Set `[0]` + numbered list `[1]`–`[35]`):**
   > *"Run the sys-ideation-machine skill on this repo."*
   *(Then reply `0` for AI-Suggested, `1, 8, 15` for specific lenses, or `0 + 16 - 14` to tweak the suggestion.)*
 - **Skip menu and run AI-Suggested immediately:**
@@ -109,15 +109,15 @@ Once installed, open any repository in your AI coding agent and prompt:
 
 ---
 
-## Complete 32-Lens Coverage (`ID136`–`ID167`)
+## Complete 36-Lens Coverage (`ID136`–`ID167`, `ID169`–`ID172`)
 
 | Pod / Role | Included Expansions |
 | :--- | :--- |
 | **Pod 1 — Architecture & DevEx** | `:gsysarchitect` (ID137), `:gsysrefactor` (ID156), `:gsysfsd` (ID160), `:gsyscontext` (ID162) |
 | **Pod 2 — Security & Quality** | `:gsyssecurity` (ID138), `:gsysqa` (ID141), `:gsysaitest` (ID161) |
-| **Pod 3 — Product, UX & Visual** | `:gsysuxui` (ID136), `:gsysvisual` (ID148), `:gsysuxflows`/`:gsysjourneys` (ID163), `:gsysonboarding`/`:gsysftue` (ID164), `:gsysfriction` (ID153), `:gsysaccess` (ID140), `:gsysmotion` (ID165) |
+| **Pod 3 — Product, UX & Visual** | `:gsysuxui` (ID136), `:gsysvisual` (ID148), `:gsysuxflows`/`:gsysjourneys` (ID163), `:gsysonboarding`/`:gsysftue` (ID164), `:gsysfriction` (ID153), `:gsysaccess` (ID140), `:gsysmotion` (ID165), `:gsysucd`/`:gsysusercentric` (ID172) |
 | **Pod 4 — Web Perf, Growth & Offline** | `:gsysperformance` (ID139), `:gsysseo` (ID142), `:gsysanalytics` (ID146), `:gsysoffline` (ID152) |
 | **Pod 5 — Backend, Data & Cloud** | `:gsysbackend` (ID144), `:gsysdata` (ID143), `:gsysdevops` (ID145) |
 | **Pod 6 — Stack & AI Specialists** | `:gsysredux` (ID154), `:gsysfastapi` (ID158), `:gsysmonorepo` (ID159), `:gsysagent` (ID147) |
-| **Pod 7 — Platform & Compute** | `:gcapacitor` (ID149), `:gsysapple` (ID150), `:gsysandroid` (ID151), `:gsysextension` (ID157), `:gsyswasm` (ID155), `:gsyswebgl`/`:gsysfx` (ID166) |
+| **Pod 7 — Platform & Compute** | `:gcapacitor` (ID149), `:gsysapple` (ID150), `:gsysandroid` (ID151), `:gsysextension` (ID157), `:gsyswasm` (ID155), `:gsyswebgl`/`:gsysfx` (ID166), `:gsys-apple-sensors`/`:gsysapplesensors` (ID169), `:gsys-apple-intelligence`/`:gsysappleai` (ID170), `:gsys-apple-surfaces`/`:gsysapplesurfaces` (ID171) |
 | **Phase 4 — Sprint Convergence** | `:gsyschatplan` (ID167) |

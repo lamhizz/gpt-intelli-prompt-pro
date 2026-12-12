@@ -1,7 +1,7 @@
 ---
 name: sys-ideation-machine
 description: >-
-  Coordinated multi-agent repository ideation and audit machine unifying all 32
+  Coordinated multi-agent repository ideation and audit machine unifying all 36
   gsys.. specialist engineering, UX, security, performance, architecture, and
   stack lenses into a single prioritized, code-grounded implementation backlog
   inside `ideation/` with an interactive lens-selection menu and optional sprint
@@ -66,10 +66,10 @@ without asking"*), **pause here and present the numbered menu** defined in
      lens numbers & names for this repo (e.g., `[1, 2, 4, 5, 8, 9, 15, 19]`)
    - **`[Q]` Quick 80/20 Scan** — 3 core pods only (fastest)
    - **`[A]` All Applicable Lenses (Deep)** — every relevant lens at max depth
-3. Display the full numbered lens menu (`[1]`–`[31]`) grouped by category,
+3. Display the full numbered lens menu (`[1]`–`[35]`) grouped by category,
    marking AI-suggested lenses with `★`.
 4. Tell the user they can reply with:
-   - `0` (AI-Suggested), `Q` (Quick), `A` (All applicable), or `ALL` (literally all 31)
+   - `0` (AI-Suggested), `Q` (Quick), `A` (All applicable), or `ALL` (literally all 35)
    - Specific numbers (e.g., `1, 8, 15`) or lens names (`ux, seo, performance`)
    - Modifier syntax from the AI-Suggested set (e.g., `0 + 16 - 14` to add `#16` and drop `#14`)
 5. Wait for the user's reply, then lock the **Active Lenses** and group them into
@@ -160,7 +160,7 @@ When the user accepts, read and follow
 
 ## Reference Map
 
-- [Lens Routing & Pod Matrix](./references/lens-routing.md) — Repo signal detection and pod grouping for all 31 audit lenses
+- [Lens Routing & Pod Matrix](./references/lens-routing.md) — Repo signal detection and pod grouping for all 35 audit lenses
 - [Sub-Agent Protocol](./references/subagent-protocol.md) — Prompt template, grounding rules, and single-agent fallback
 - [Output Template & Synthesis Rules](./references/output-template.md) — Exact `ideas-backlog.md` schema, ASCII matrix, and deduplication rules
 - [Sprint Convergence Plan](./references/convergence-plan.md) — Phase 4 `:gsyschatplan` workflow

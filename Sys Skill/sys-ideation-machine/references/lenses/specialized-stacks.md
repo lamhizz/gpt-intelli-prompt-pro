@@ -180,3 +180,113 @@ exists in the repo (or was explicitly requested by the user).
 - **Guardrails:** Forbid `new THREE.Vector3()` / object allocations inside the
   `requestAnimationFrame` loop; mandate `.dispose()` on unmount; enforce
   mobile-safe GLSL precision qualifiers.
+
+### Lens B7: `:gsys-apple-sensors` / `:gsysapplesensors` (ID169) — Apple Native Hardware, Spatial, Radio & Audio Pipeline
+- **Persona:** Principal Apple Systems, Hardware & Audio DSP Architect (iOS 26+,
+  iPadOS 26+, watchOS 26+; offline-first & Capacitor Swift plugins).
+- **Core Lens Distribution:**
+  - **Primary (~50%) — Physical Sensors, Spatial Mapping & Local P2P Radios:**
+    - *Motion (`CoreMotion`)*: `CMMotionManager` (gyro, accel, magnetometer,
+      attitude quaternion/Euler), `CMHeadphoneMotionManager` (AirPods),
+      `CMPedometer`, `CMAltimeter`.
+    - *Location & Offline Maps (`CoreLocation`, `MapKit`)*: `CLLocationManager`
+      (GPS, `CLHeading`, `CLCircularRegion`, `CLVisit`,
+      `CLBeaconIdentityConstraint`), `MKMapView` offline regions,
+      `MKLocalSearch`, `MKDirections`, `MKLookAroundViewController`.
+    - *Proximity & P2P Radio*: `NearbyInteraction` (`NISession` U1/U2 UWB),
+      `MultipeerConnectivity` (`MCSession`, `MCNearbyServiceAdvertiser`,
+      `MCNearbyServiceBrowser` offline P2P Wi-Fi/BLE mesh), `CoreBluetooth`
+      (`CBCentralManager`, `CBPeripheralManager` for ESP32/custom sensors),
+      `CoreNFC` (`NFCNDEFReaderSession`, `NFCTagReaderSession` ISO 7816/15693/
+      FeliCa, background Universal Links).
+    - *3D Spatial & LiDAR (`ARKit`, `RoomPlan`)*: `ARWorldTrackingConfiguration`,
+      `ARMeshAnchor`, `RoomCaptureSession` (parametric USDZ/JSON floorplans).
+  - **Secondary (~30%) — Tactile Haptics & Real-Time Audio DSP:**
+    `CoreHaptics` (`CHHapticEngine`, `CHHapticPattern`, AHAP, audio-coupled),
+    `AVFoundation`/`CoreAudio` (`AVAudioEngine`, FFT/pitch, time-stretching,
+    spatial mixing), `CoreMIDI` (`MIDIClientCreate`, `MIDIInputPortCreate`),
+    `SoundAnalysis` (`SNAudioStreamAnalyzer`, 300+ sounds), and `ShazamKit`
+    (`SHSession`, `SHCustomCatalog`).
+  - **Tertiary (~20%) — Biometrics, Health & Capacitor Bridge Hardening:**
+    `LocalAuthentication` (`LAContext`, Face/Touch/Optic ID, Secure Enclave),
+    `HealthKit`/`SensorKit`, Swift-side stream throttling, lifecycle teardown,
+    and mandatory `Info.plist`/entitlement keys.
+- **ID Prefixes:** `SENS-##`, `RADIO-##`, `DSP-##`, `BRIDGE-##`.
+- **Guardrails:** Throttle/downsample 50–100Hz streams (`CoreMotion`,
+  `AVAudioEngine`, `NISession`) in Swift before `notifyListeners`; tear down
+  sessions (`stopDeviceMotionUpdates()`, `session.invalidate()`, `engine.stop()`)
+  in `handleOnDestroy()` and background transitions; include exact `Info.plist`
+  usage keys + `NSLocalNetworkUsageDescription`/`NSBonjourServices` for
+  Multipeer. **Non-Goals:** No OCR/barcode/LLM inference (`:gsys-apple-intelligence`)
+  and no Live Activities/Widgets (`:gsys-apple-surfaces`).
+
+### Lens B8: `:gsys-apple-intelligence` / `:gsysappleai` (ID170) — Apple On-Device AI, Vision & Language Pipeline
+- **Persona:** Principal Apple On-Device AI, Computer Vision & Language Systems
+  Architect (Apple Silicon: iOS 26+, iPadOS 26+, macOS 26+).
+- **Core Lens Distribution:**
+  - **Primary (~50%) — On-Device LLMs (`FoundationModels`) & Custom Neural Models (`CoreML`):**
+    `SystemLanguageModel.default` (~3B on-device + `.contentTagging`) and
+    `PrivateCloudComputeLanguageModel`; Guided Generation (`@Generable` &
+    `@Guide` for type-safe Swift structs/enums); Agentic Tool Calling (`Tool`
+    protocol during `LanguageModelSession`); multimodal Image `Attachment`
+    (`UIImage`, `CGImage`, `CIImage`, `CVPixelBuffer`) & token/context APIs;
+    `SystemLanguageModel.default.isAvailable` gating with deterministic
+    fallbacks; `CoreML` (`MLModel`, `MLComputeUnits`, `.mlpackage` on ANE).
+  - **Secondary (~30%) — Computer Vision & Document Capture (`Vision` & `VisionKit`):**
+    `VNRecognizeTextRequest` (multi-language OCR), `VNDetectBarcodesRequest`
+    (QR, EAN-13, UPC-A, Code 128, DataMatrix, Aztec),
+    `VNGenerateForegroundInstanceMaskRequest` (subject lifting),
+    `VNDetectFaceRectanglesRequest`/`VNDetectHumanHandPoseRequest`/
+    `VNDetectHumanBodyPoseRequest`, `VNDocumentCameraViewController`, and
+    `ImageAnalysisInteraction` (Live Text).
+  - **Tertiary (~20%) — Speech, NLP, Translation & Capacitor Bridge Rules:**
+    `Speech` (`SFSpeechRecognizer`, `SFSpeechAudioBufferRecognitionRequest`
+    with `requiresOnDeviceRecognition = true`), `AVSpeechSynthesizer`/
+    `AVSpeechUtterance` (Personal Voice), `NaturalLanguage` (`NLTagger`,
+    `NLEmbedding`, `NLLanguageRecognizer`), `Translation` (`TranslationSession`),
+    `WritingTools` & `ImagePlayground`, plus strict Swift-to-TS bridge rules.
+- **ID Prefixes:** `FM-##`, `ML-##`, `VIS-##`, `NLP-##`.
+- **Guardrails:** Gate all calls with `SystemLanguageModel.default.isAvailable`
+  + non-AI fallbacks; cross Capacitor bridge with `@Generable` + `Codable`
+  typed structs; pass images via local `file://` URIs or shared memory buffers
+  (never base64 over JS bridge); declare `NSSpeechRecognitionUsageDescription`
+  and `NSCameraUsageDescription`. **Non-Goals:** No raw mic DSP/FFT
+  (`:gsys-apple-sensors`); define Siri/Shortcuts `AppIntent` schemas in
+  `:gsys-apple-surfaces` and wrap them as `Tool`s here.
+
+### Lens B9: `:gsys-apple-surfaces` / `:gsysapplesurfaces` (ID171) — Apple System Extensions, Widgets & Ambient OS Surfaces
+- **Persona:** Principal Apple Ecosystem, Widgets & OS Surfaces Architect
+  (iOS 26+, iPadOS 26+, watchOS 26+, macOS 26+, CarPlay, visionOS).
+- **Core Lens Distribution:**
+  - **Primary (~50%) — Widgets, Controls & Live Surfaces (`WidgetKit` & `ActivityKit`):**
+    `StaticConfiguration`/`AppIntentConfiguration` (Home Screen, Lock Screen,
+    StandBy, CarPlay, macOS Desktop, visionOS, watchOS Complications);
+    interactive `Button(intent:)`/`Toggle(isOn:intent:)`; Smart Stack
+    `RelevantContext`/`WidgetRelevance`; Liquid Glass & `widgetRenderingMode`
+    (`.fullColor`, `.accented`, `.vibrant`); `ControlWidget` (`ControlWidgetButton`,
+    `ControlWidgetToggle` for Control Center, Lock Screen, Action Button,
+    macOS Menu Bar) & `LockedCameraCaptureExtension`; `ActivityKit`
+    (`ActivityConfiguration`, `ActivityAttributes` across Lock Screen, Dynamic
+    Island, Watch Smart Stack, CarPlay/macOS via `Activity.update(_:)` & APNs
+    `pushTokenUpdates`).
+  - **Secondary (~30%) — Voice, Shortcuts, Spotlight & App Extensions:**
+    `AppIntents` (`AppIntent`, `AppShortcutsProvider`, `AppEntity`,
+    `EntityQuery`), `CoreSpotlight` (`CSSearchableIndex`), Home Screen Quick
+    Actions (`UIApplicationShortcutItem`), Share & Action Extensions, Rich
+    Notifications (`UNNotificationServiceExtension`,
+    `UNNotificationContentExtension`, `.timeSensitive`/`.critical`), sub-15MB
+    App Clips (NFC/QR/Banners/Maps), `NSFileProviderReplicatedExtension`,
+    Safari Web Extension (MV3), and Custom Keyboard.
+  - **Tertiary (~20%) — Capacitor & Multi-Target Architecture Rules:**
+    Shared App Group container (`group.<bundle-id>` via `UserDefaults(suiteName:)`
+    or shared SQLite/JSON), `WidgetCenter.shared.reloadTimelines(ofKind:)` /
+    `ControlCenter.shared.reloadControls(ofKind:)` on web mutations, and
+    structured deep-link URLs (`myapp://route?id=...`) caught by Capacitor's
+    `App.addListener('appUrlOpen')`.
+- **ID Prefixes:** `WDG-##`, `LIVE-##`, `INTENT-##`, `EXT-##`.
+- **Guardrails:** Persist all cross-target state in App Group `group.<bundle-id>`;
+  reload widget/control timelines from Swift whenever web data mutates; route
+  extension taps via `myapp://` + `appUrlOpen`. **Non-Goals:** Never run LLM
+  inference or Vision OCR inside Widget Extension targets (~30MB Jetsam RAM
+  ceiling)—run in main app or background `AppIntent` and write lightweight
+  snapshots to the App Group.

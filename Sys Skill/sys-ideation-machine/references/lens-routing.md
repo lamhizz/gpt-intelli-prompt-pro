@@ -1,7 +1,7 @@
 # Lens Routing & Sub-Agent Pod Matrix
 
 Use this routing matrix during **Phase 0 (Reconnaissance)** to decide which of
-the 31 audit lenses apply to the target repository and how to group them into
+the 35 audit lenses apply to the target repository and how to group them into
 parallel specialist pods.
 
 > **Principle:** Activate every lens that genuinely fits the codebase; skip
@@ -20,11 +20,11 @@ the codebase:
 | :--- | :--- | :--- | :--- | :--- |
 | **Pod 1** | Architecture & DevEx Auditor | `references/lenses/core-architecture.md` | `:gsysarchitect`, `:gsysrefactor`, `:gsysfsd`, `:gsyscontext` | **Always** (universal). Skip `:gsysfsd` on tiny single-file scripts or pure backend CLIs where feature-slicing doesn't fit. |
 | **Pod 2** | Security & Quality Auditor | `references/lenses/security-quality.md` | `:gsyssecurity`, `:gsysqa`, `:gsysaitest` | **Always** (universal). |
-| **Pod 3** | Product, UX & Visual Auditor | `references/lenses/ux-product-design.md` | `:gsysuxui`, `:gsysvisual`, `:gsysuxflows` (`:gsysjourneys`), `:gsysonboarding` (`:gsysftue`), `:gsysfriction`, `:gsysaccess`, `:gsysmotion` | Any repo with a **user-facing UI** (web app, mobile app, desktop app, browser extension popup/options). Split into **Pod 3A (UX/Flows/Onboarding/Friction)** and **Pod 3B (Visual/A11y/Motion)** in `deep` mode or large UI repos. |
+| **Pod 3** | Product, UX & Visual Auditor | `references/lenses/ux-product-design.md` | `:gsysuxui`, `:gsysvisual`, `:gsysuxflows` (`:gsysjourneys`), `:gsysonboarding` (`:gsysftue`), `:gsysfriction`, `:gsysaccess`, `:gsysmotion`, `:gsysucd` (`:gsysusercentric`) | Any repo with a **user-facing UI** (web app, mobile app, desktop app, browser extension popup/options). Split into **Pod 3A (UX/UCD/Flows/Onboarding/Friction)** and **Pod 3B (Visual/A11y/Motion)** in `deep` mode or large UI repos. |
 | **Pod 4** | Web Performance, Growth & Offline Auditor | `references/lenses/web-performance-growth.md` | `:gsysperformance`, `:gsysseo`, `:gsysanalytics`, `:gsysoffline` | Activate per-signal: `:gsysperformance` for any web/client UI; `:gsysseo` for public websites/SSR/SSG/marketing pages; `:gsysanalytics` when telemetry/events or growth funnels exist; `:gsysoffline` for PWAs, mobile apps, local-first apps, or apps using IndexedDB/SQLite/Service Workers. |
 | **Pod 5** | Backend, Data & DevOps Auditor | `references/lenses/backend-data-cloud.md` | `:gsysbackend`, `:gsysdata`, `:gsysdevops` | Activate per-signal: `:gsysbackend` if API routes/servers exist; `:gsysdata` if SQL/ORM/NoSQL/schema/migrations exist; `:gsysdevops` if Docker, K8s, Terraform, cloud configs, or deployment pipelines exist. |
 | **Pod 6** | Stack & AI Specialist Auditor | `references/lenses/specialized-stacks.md` *(Section A)* | `:gsysredux`, `:gsysfastapi`, `:gsysmonorepo`, `:gsysagent` | Activate **strictly by repo signal** (see Section 2). |
-| **Pod 7** | Platform & Compute Specialist Auditor | `references/lenses/specialized-stacks.md` *(Section B)* | `:gcapacitor`, `:gsysapple`, `:gsysandroid`, `:gsysextension`, `:gsyswasm`, `:gsyswebgl` (`:gsysfx`) | Activate **strictly by repo signal** (see Section 2). |
+| **Pod 7** | Platform & Compute Specialist Auditor | `references/lenses/specialized-stacks.md` *(Section B)* | `:gcapacitor`, `:gsysapple`, `:gsysandroid`, `:gsysextension`, `:gsyswasm`, `:gsyswebgl` (`:gsysfx`), `:gsys-apple-sensors`, `:gsys-apple-intelligence`, `:gsys-apple-surfaces` | Activate **strictly by repo signal** (see Section 2). |
 
 *Note: If a pod has 0 active lenses after signal detection, do NOT spawn that pod. If Pod 6 and Pod 7 only have 1 active lens each, you may combine them into a single Specialist Pod.*
 
@@ -32,7 +32,7 @@ the codebase:
 
 ## 2. Numbered Interactive Menu & Signal Detection Table
 
-Every lens has a fixed menu number (`[1]`–`[31]`). During **Phase 0.5**, present
+Every lens has a fixed menu number (`[1]`–`[35]`). During **Phase 0.5**, present
 the menu using these exact numbers and mark every lens matched by repo signals
 with `★`.
 
@@ -55,7 +55,7 @@ with `★`.
 `[5]` App Security (`:gsyssecurity`) | `[6]` QA & CI/CD (`:gsysqa`) | `[7]` AI-Native TDD Harness (`:gsysaitest`)
 
 **Product, UX & Visual (Pod 3):**
-`[8]` UX/UI Cognitive Ergonomics (`:gsysuxui`) | `[9]` Design System & Visual (`:gsysvisual`) | `[10]` User Flows & Journeys (`:gsysuxflows`) | `[11]` Onboarding & FTUE (`:gsysonboarding`) | `[12]` Support & Friction Deflection (`:gsysfriction`) | `[13]` Accessibility / WCAG (`:gsysaccess`) | `[14]` Motion & Spatial UI (`:gsysmotion`)
+`[8]` UX/UI Cognitive Ergonomics (`:gsysuxui`) | `[9]` Design System & Visual (`:gsysvisual`) | `[10]` User Flows & Journeys (`:gsysuxflows`) | `[11]` Onboarding & FTUE (`:gsysonboarding`) | `[12]` Support & Friction Deflection (`:gsysfriction`) | `[13]` Accessibility / WCAG (`:gsysaccess`) | `[14]` Motion & Spatial UI (`:gsysmotion`) | `[35]` User-Centric Design & Mental Models (`:gsysucd`)
 
 **Web Performance, Growth & Offline (Pod 4):**
 `[15]` Core Web Vitals & Perf (`:gsysperformance`) | `[16]` Technical SEO (`:gsysseo`) | `[17]` Telemetry & Analytics (`:gsysanalytics`) | `[18]` Offline-First & Sync (`:gsysoffline`)
@@ -67,7 +67,7 @@ with `★`.
 `[22]` Redux Toolkit (`:gsysredux`) | `[23]` FastAPI & Async Python (`:gsysfastapi`) | `[24]` Monorepo / Turborepo (`:gsysmonorepo`) | `[25]` AI Systems, RAG & LLMs (`:gsysagent`)
 
 **Platform & Compute Specialists (Pod 7):**
-`[26]` Capacitor Cross-Platform (`:gcapacitor`) | `[27]` iOS & App Store (`:gsysapple`) | `[28]` Android & Play Store (`:gsysandroid`) | `[29]` Browser Extension MV3 (`:gsysextension`) | `[30]` WebAssembly (`:gsyswasm`) | `[31]` WebGL & Shaders (`:gsyswebgl`)
+`[26]` Capacitor Cross-Platform (`:gcapacitor`) | `[27]` iOS & App Store (`:gsysapple`) | `[28]` Android & Play Store (`:gsysandroid`) | `[29]` Browser Extension MV3 (`:gsysextension`) | `[30]` WebAssembly (`:gsyswasm`) | `[31]` WebGL & Shaders (`:gsyswebgl`) | `[32]` Apple Sensors, Radio & Audio (`:gsys-apple-sensors`) | `[33]` Apple On-Device AI & Vision (`:gsys-apple-intelligence`) | `[34]` Apple Widgets & OS Surfaces (`:gsys-apple-surfaces`)
 
 > *(Mark matched lenses inline with `★`, e.g., `[8] ★ UX/UI`)*
 >
@@ -111,6 +111,10 @@ Check these concrete repository signals during Phase 0:
 | **29** | **Browser Extension (MV3)** | `:gsysextension` | `MV3`, `MSG`, `DOM`, `EXTSEC` | `manifest.json` with `manifest_version`, `chrome.*` / `browser.*` APIs, content scripts, or background service workers. |
 | **30** | **WebAssembly (WASM)** | `:gsyswasm` | `COMP`, `MEM`, `WASMBLD` | `.wasm` files, `wasm-pack`, `wasm-bindgen`, Rust/Zig/C++ compute modules, `SharedArrayBuffer`, or heavy CPU-bound JS loops. |
 | **31** | **WebGL, 3D & Shaders** | `:gsyswebgl` / `:gsysfx` | `VFX`, `GPU`, `IX` | `three`, `@react-three/fiber`, `babylonjs`, `pixi.js`, `.glsl`/`.vert`/`.frag` shaders, or WebGL/WebGPU canvas pipelines. |
+| **32** | **Apple Sensors, Radio & Audio** | `:gsys-apple-sensors` / `:gsysapplesensors` | `SENS`, `RADIO`, `DSP`, `BRIDGE` | `ios/` or Swift targets using `CoreMotion`, `CoreLocation`, `MapKit`, `NearbyInteraction`, `MultipeerConnectivity`, `CoreBluetooth`, `CoreNFC`, `ARKit`, `RoomPlan`, `CoreHaptics`, `AVAudioEngine`, `CoreMIDI`, `SoundAnalysis`, `ShazamKit`, `LocalAuthentication`, or `HealthKit`. |
+| **33** | **Apple On-Device AI & Vision** | `:gsys-apple-intelligence` / `:gsysappleai` | `FM`, `ML`, `VIS`, `NLP` | `ios/` or Apple Swift targets using `FoundationModels`, `CoreML` (`.mlpackage`), `Vision`, `VisionKit`, `Speech`, `NaturalLanguage`, `Translation`, `WritingTools`, or `ImagePlayground`. |
+| **34** | **Apple Widgets & OS Surfaces** | `:gsys-apple-surfaces` / `:gsysapplesurfaces` | `WDG`, `LIVE`, `INTENT`, `EXT` | `ios/` or Apple targets with `WidgetKit`, `ActivityKit` (Live Activities / Dynamic Island), `ControlWidget`, `AppIntents`, `CoreSpotlight`, App Groups, Share/Action/Notification Extensions, or App Clips. |
+| **35** | **User-Centric Design (UCD)** | `:gsysucd` / `:gsysusercentric` | `UCD`, `IA`, `AGENCY`, `VAL` | Any user-facing product, web/mobile/desktop UI, forms, workflows, or navigation where human mental models, JTBD, user agency, or usability validation apply. |
 
 ---
 

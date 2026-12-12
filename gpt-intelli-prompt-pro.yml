@@ -2790,3 +2790,234 @@ matches:
 
       After implementation mark implemented ideas STATUS: IMPLEMENTED ✅ ✅ ✅
 
+  # ---
+  # Name: ID169 - Apple Native Hardware, Spatial, Radio & Audio Pipeline Audit
+  # Tags: Apple Sensors, CoreMotion, ARKit, RoomPlan, CoreBluetooth, CoreNFC, CoreHaptics, AVAudioEngine, Capacitor Swift, Prioritization
+  # Use cases: Native iOS sensor & spatial mapping audits, offline peer-to-peer radio & UWB/BLE/NFC integration, real-time audio DSP & CoreHaptics architecture, Capacitor Swift hardware plugin design
+  # Description: Acts as a Principal Apple Systems & Hardware Pipeline Architect to audit direct, low-latency access to device sensors, spatial LiDAR mapping, local peer-to-peer radios, tactile haptics, and real-time audio DSP on Apple platforms (iOS 26+, iPadOS 26+, watchOS 26+) across 3 lenses, enforcing Capacitor Swift bridge rules and ending with .cursorrules and an ASCII 2x2 prioritization matrix.
+  - triggers:
+      - ":gsys-apple-sensors"
+      - ":gsysapplesensors"
+    replace: |
+      Act as a Principal Apple Systems, Hardware & Audio DSP Architect. Review this codebase, its Swift/native plugins, entitlements, and Apple platform configuration (iOS 26+, iPadOS 26+, watchOS 26+).
+
+      Brainstorm a high-leverage set of native hardware, spatial, local radio, tactile, and real-time audio pipeline improvements anchored in the 80/20 Pareto principle. The goal is to govern direct, low-latency access to physical device sensors, spatial mapping, local peer-to-peer radios, tactile haptics, and real-time audio DSP for offline-first applications and Capacitor native Swift plugins.
+
+      Core Lens Distribution:
+      - Primary focus (~50%): Physical Sensors, Spatial Mapping & Local P2P Radios
+        * Motion & Orientation (`CoreMotion`): `CMMotionManager` (raw and sensor-fused gyroscope, accelerometer, magnetometer, attitude quaternion/Euler angles), `CMHeadphoneMotionManager` (spatial orientation tracking from AirPods motion sensors), and `CMPedometer` & `CMAltimeter` (step cadence, distance, floors ascended, relative barometric altitude/pressure).
+        * Location & Offline Mapping (`CoreLocation` & `MapKit`): `CLLocationManager` (high-accuracy GPS, compass heading `CLHeading`, geofencing `CLCircularRegion`, visit monitoring `CLVisit`, iBeacon ranging `CLBeaconIdentityConstraint`) and `MapKit` (on-device `MKMapView`, offline region support, `MKLocalSearch`, `MKDirections`, `MKLookAroundViewController`).
+        * Proximity, Short-Range Radio & Peer-to-Peer: `NearbyInteraction` (`NISession` — centimeter-level distance and 3D direction vectors between U1/U2-equipped iPhones, Apple Watch, or third-party UWB accessories), `MultipeerConnectivity` (`MCSession`, `MCNearbyServiceAdvertiser`, `MCNearbyServiceBrowser` — zero-configuration offline mesh networking over peer-to-peer Wi-Fi and Bluetooth LE without internet or router infrastructure), `CoreBluetooth` (`CBCentralManager`, `CBPeripheralManager` — direct BLE central/peripheral communication with custom sensors, ESP32 nodes, and non-MFi hardware), and `CoreNFC` (`NFCNDEFReaderSession`, `NFCTagReaderSession` — reading/writing NDEF tags, ISO 7816 / ISO 15693 / FeliCa smart tags, and background tag reading via Universal Links).
+        * 3D Spatial & LiDAR (`ARKit` & `RoomPlan`): `ARKit` (`ARWorldTrackingConfiguration`, `ARMeshAnchor` — real-time LiDAR scene mesh reconstruction, plane detection, world-coordinate anchors) and `RoomPlan` (`RoomCaptureSession` — parametric 3D room, wall, door, window, and furniture floorplan scanning exported as USDZ or JSON).
+      - Secondary focus (~30%): Tactile Haptics & Real-Time Audio DSP
+        * `CoreHaptics` (`CHHapticEngine`, `CHHapticPattern`): Custom transient and continuous vibration textures via AHAP files or programmatic parameter curves, including audio-coupled haptics.
+        * `AVFoundation` / `CoreAudio` (`AVAudioEngine`): Low-latency real-time audio graph, FFT frequency/pitch analysis, time-stretching, and spatial audio mixing.
+        * `CoreMIDI` (`MIDIClientCreate`, `MIDIInputPortCreate`): Hardware and virtual MIDI routing over USB, Bluetooth, and network sessions.
+        * `SoundAnalysis` (`SNAudioStreamAnalyzer`): On-device classification of 300+ environmental and acoustic sound events (crying, applause, barking, alarms, instruments).
+        * `ShazamKit` (`SHSession`, `SHCustomCatalog`): Acoustic fingerprinting against Apple's catalog or custom offline reference audio signatures.
+      - Tertiary focus (~20%): Biometrics, Health Sensors & Capacitor Native Bridge Hardening
+        * Biometrics & Health Sensors: `LocalAuthentication` (`LAContext` — Face ID, Touch ID, Optic ID verification plus Secure Enclave key access control) and `HealthKit` & `SensorKit` (permission-gated workouts, heart rate, sleep stages, and research sensor streams).
+        * Capacitor Native Bridge Rules:
+          1. Event-Driven Streaming: High-frequency streams (`CoreMotion` at 50–100Hz, `AVAudioEngine` buffers, `NISession` updates) MUST be throttled or downsampled in Swift before crossing the Capacitor JS bridge via `notifyListeners`.
+          2. Lifecycle Cleanup: Every Swift plugin MUST tear down active sessions (`stopDeviceMotionUpdates()`, `session.invalidate()`, `engine.stop()`) in `handleOnDestroy()` and background transitions unless background modes are explicitly declared.
+          3. Mandatory Entitlements & `Info.plist` Keys: `NSLocationWhenInUseUsageDescription` / `NSLocationAlwaysAndWhenInUseUsageDescription`, `NSMotionUsageDescription`, `NSCameraUsageDescription`, `NSMicrophoneUsageDescription`, `NSBluetoothAlwaysUsageDescription`, `NSNearbyInteractionUsageDescription`, `NFCReaderUsageDescription`, and `NSLocalNetworkUsageDescription` + `NSBonjourServices` (required for `MultipeerConnectivity`).
+
+      Explicit Non-Goals (Boundary Rules):
+      - Do NOT put OCR, barcode decoding, or LLM inference here (belongs in `:gsys-apple-intelligence`).
+      - Do NOT put Lock Screen Live Activities or Home Screen widgets here (belongs in `:gsys-apple-surfaces`).
+
+      Include both immediate high-impact quick wins (e.g., throttling 60Hz sensor streams in Swift before `notifyListeners`, adding missing `NSBonjourServices`/`Info.plist` keys, tearing down `AVAudioEngine` on background) and bold, strategic leaps (e.g., offline `MultipeerConnectivity` mesh sync, `RoomPlan` USDZ/JSON LiDAR scanning, custom `CHHapticPattern` audio-coupled feedback).
+
+      Requirements:
+      1. Output the entire brainstorm directly into an `apple-sensors-ideas-backlog.md` file using clean Markdown.
+      2. Group ideas by overarching theme.
+      3. Assign each idea a unique ID prefixed by its theme (e.g., `SENS-01` for Motion/Location/LiDAR, `RADIO-01` for UWB/Multipeer/BLE/NFC, `DSP-01` for Haptics/Audio/MIDI/SoundAnalysis, `BRIDGE-01` for Capacitor Bridge/Lifecycle/Biometrics).
+      4. Format each idea concisely:
+         - **[ID] Title**
+         - **In Simple Terms:** A one-sentence, plain-English explanation of what this change is and why it matters (perfect for non-technical stakeholders).
+         - **Problem / Opportunity:** What specific sensor bottleneck, radio/lifecycle leak, missing entitlement, or untapped hardware capability does this address?
+         - **Proposed Solution:** Concrete Swift framework API (`CoreMotion`, `NISession`, `AVAudioEngine`, etc.), Capacitor plugin architecture, or `Info.plist`/entitlement change.
+         - **Expected Impact:** Measurable reduction in bridge overhead/battery drain, lower audio/sensor latency, or unlocked offline native capability.
+         - **Actionable AI Prompt:** A 1-sentence prompt I can paste directly into Cursor, Copilot, or Claude to implement this Swift plugin, sensor pipeline, or lifecycle safeguard.
+         - **Impact / Effort:** (e.g., High Impact / Low Effort).
+      5. Add a `.cursorrules` / AI Agent System Instructions section: Write 3-5 strict project rules tailored to this codebase to guide future AI Swift/Capacitor generation (e.g., mandating Swift-side throttling/downsampling before `notifyListeners` on 50–100Hz streams, enforcing session teardown in `handleOnDestroy()` and background transitions, requiring exact `Info.plist` usage descriptions + `NSBonjourServices`, and respecting boundary separation from `:gsys-apple-intelligence` and `:gsys-apple-surfaces`).
+      6. Conclude `apple-sensors-ideas-backlog.md` with a "Pareto 80/20 Prioritization Matrix":
+         - Render a visual ASCII 2x2 quadrant graph inside a code block (`HIGH IMPACT` on the vertical Y-axis vs. `LOW EFFORT (Quick Wins)` to `HIGH EFFORT (Strategic Bets)` on the horizontal X-axis).
+         - Plot every generated idea ID into its corresponding quadrant:
+           * Top-Left: High Impact / Low Effort (80/20 Quick Wins)
+           * Top-Right: High Impact / High Effort (Strategic Bets)
+           * Bottom-Left: Low Impact / Low Effort (Low-Hanging Fruit)
+           * Bottom-Right: Low Impact / High Effort (Deprioritize)
+         - Explicitly highlight the top 3 standout 80/20 quick wins to execute first to harden the native hardware and audio pipeline.
+
+  # ---
+  # Name: ID170 - Apple On-Device AI, Vision & Language Pipeline Audit
+  # Tags: Apple Intelligence, FoundationModels, CoreML, Vision, VisionKit, Speech, NaturalLanguage, Translation, On-Device AI, Prioritization
+  # Use cases: On-device Apple FoundationModels & @Generable architecture, CoreML ANE optimization, Vision/VisionKit OCR & document capture, offline Speech/Translation & NLP pipelines
+  # Description: Acts as a Principal Apple On-Device AI & Computer Vision Architect to audit zero-cost, privacy-preserving machine learning, FoundationModels, CoreML, Vision/VisionKit, Speech, and NaturalLanguage pipelines on Apple Silicon (iOS 26+, iPadOS 26+, macOS 26+) across 3 lenses, enforcing Capacitor Swift bridge rules and ending with .cursorrules and an ASCII 2x2 prioritization matrix.
+  - triggers:
+      - ":gsys-apple-intelligence"
+      - ":gsysappleai"
+    replace: |
+      Act as a Principal Apple On-Device AI, Computer Vision & Language Systems Architect. Review this codebase, its Swift/native plugins, ML models, and Apple platform configuration (iOS 26+, iPadOS 26+, macOS 26+).
+
+      Brainstorm a high-leverage set of zero-cost, privacy-preserving on-device machine learning, foundation language model, computer vision, speech, and natural language improvements anchored in the 80/20 Pareto principle. The goal is to maximize Apple Silicon and Neural Engine (ANE) capabilities while guaranteeing type-safe schemas, offline resilience, and clean Capacitor native bridging.
+
+      Core Lens Distribution:
+      - Primary focus (~50%): On-Device & Private Cloud LLMs (`FoundationModels`) & Custom Neural Models (`CoreML`)
+        * `SystemLanguageModel`: Direct Swift access to Apple's on-device ~3B parameter language model (`SystemLanguageModel.default` and specialized adapters such as `.contentTagging`), plus `PrivateCloudComputeLanguageModel` for larger context/reasoning without storing user prompts.
+        * Guided Generation (`@Generable` & `@Guide`): Grammar-constrained decoding guaranteeing type-safe Swift structs and enums instead of brittle JSON string parsing.
+        * Agentic Tool Calling (`Tool` protocol): Exposing local Swift functions (database queries, sensor reads, `AppIntent` execution) that the model invokes autonomously during a `LanguageModelSession`.
+        * Multimodal & Context APIs: Image `Attachment` inputs (`UIImage`, `CGImage`, `CIImage`, `CVPixelBuffer`), token counting, and context window inspection.
+        * Availability Guarding: Always gating calls with `SystemLanguageModel.default.isAvailable` and providing deterministic non-AI fallbacks for unsupported hardware.
+        * Custom Neural Models (`CoreML`): Executing custom `.mlpackage` models (`MLModel` & `MLComputeUnits` — e.g., quantized Whisper, chord recognition, audio source separation, image classifiers) on the Apple Neural Engine (ANE).
+      - Secondary focus (~30%): Computer Vision & Document Capture (`Vision` & `VisionKit`)
+        * Text & Barcode Recognition (`Vision`): `VNRecognizeTextRequest` (fast, accurate on-device multi-language OCR) and `VNDetectBarcodesRequest` (simultaneous detection of QR, EAN-13, UPC-A, Code 128, DataMatrix, and Aztec symbologies).
+        * Spatial & Subject Vision (`Vision`): `VNGenerateForegroundInstanceMaskRequest` (one-shot subject lifting / background removal) and `VNDetectFaceRectanglesRequest`, `VNDetectHumanHandPoseRequest`, `VNDetectHumanBodyPoseRequest` (real-time skeletal and facial landmark tracking).
+        * Document & Live Text UI (`VisionKit`): `VNDocumentCameraViewController` (perspective-corrected multi-page document scanner) and `ImageAnalysisInteraction` (system Live Text selection and QR lookup inside rendered images).
+      - Tertiary focus (~20%): Speech, Natural Language, Translation & Capacitor Bridge Rules
+        * Speech Recognition & Synthesis (`Speech` & `AVFoundation`): `SFSpeechRecognizer` & `SFSpeechAudioBufferRecognitionRequest` (real-time streaming and pre-recorded speech-to-text with `requiresOnDeviceRecognition = true` for offline operation) and `AVSpeechSynthesizer` & `AVSpeechUtterance` (offline text-to-speech with voice selection, rate/pitch control, word-boundary callbacks, and user-authorized Personal Voice support).
+        * Natural Language, Translation & System Writing UI: `NaturalLanguage` (`NLTagger`, `NLEmbedding`, `NLLanguageRecognizer` — tokenization, lemmatization, part-of-speech tagging, sentiment scoring, named entity recognition [NER], language detection, and on-device sentence/word vector embeddings for local semantic search), `Translation` (`TranslationSession` — offline on-device translation using downloaded system language packs), and `WritingTools` & `ImagePlayground` (system-native text proofreading/rewriting menus and on-device generative image creation sheets).
+        * Capacitor Native Bridge Rules:
+          1. Strict Schema Crossing: When bridging `FoundationModels` to TypeScript, define `@Generable` structs in Swift that serialize cleanly via `Codable` into typed JSON objects returned by the Capacitor plugin promise.
+          2. Binary Image Handoff: Pass camera/photo frames from Capacitor to `Vision` or `FoundationModels` via local `file://` URIs or shared memory buffers rather than base64 strings over the JS bridge to prevent memory spikes.
+          3. Mandatory `Info.plist` Keys: `NSSpeechRecognitionUsageDescription` (for `Speech`) and `NSCameraUsageDescription` (for `Vision` / `VisionKit`).
+
+      Explicit Non-Goals (Boundary Rules):
+      - Do NOT put raw microphone audio graph routing or FFT DSP here (belongs in `:gsys-apple-sensors`).
+      - Do NOT put Siri/Shortcuts voice trigger registration here—define `AppIntent` schemas in `:gsys-apple-surfaces` and import/expose them as `Tool` wrappers here when needed.
+
+      Include both immediate high-impact quick wins (e.g., replacing brittle JSON LLM parsing with `@Generable` + `Codable`, switching base64 JS image transfers to `file://` URIs, adding `isAvailable` fallbacks) and bold, strategic leaps (e.g., local semantic search via `NLEmbedding`, autonomous `LanguageModelSession` tool calling, on-device `VNDocumentCameraViewController` + `VNRecognizeTextRequest` pipelines).
+
+      Requirements:
+      1. Output the entire brainstorm directly into an `apple-intelligence-ideas-backlog.md` file using clean Markdown.
+      2. Group ideas by overarching theme.
+      3. Assign each idea a unique ID prefixed by its theme (e.g., `FM-01` for FoundationModels/Tools, `ML-01` for CoreML/ANE, `VIS-01` for Vision/VisionKit, `NLP-01` for Speech/NaturalLanguage/Translation).
+      4. Format each idea concisely:
+         - **[ID] Title**
+         - **In Simple Terms:** A one-sentence, plain-English explanation of what this change is and why it matters (perfect for non-technical stakeholders).
+         - **Problem / Opportunity:** What specific cloud API cost, privacy leak, memory spike, missing availability fallback, or untapped on-device AI/vision capability does this address?
+         - **Proposed Solution:** Concrete Swift framework API (`FoundationModels`, `@Generable`, `CoreML`, `Vision`, `Speech`, `NaturalLanguage`, etc.) or Capacitor bridge pattern.
+         - **Expected Impact:** Zero-marginal-cost inference, guaranteed schema safety, offline latency reduction, or higher user privacy.
+         - **Actionable AI Prompt:** A 1-sentence prompt I can paste directly into Cursor, Copilot, or Claude to implement this on-device AI, Vision, or NLP pipeline.
+         - **Impact / Effort:** (e.g., High Impact / Low Effort).
+      5. Add a `.cursorrules` / AI Agent System Instructions section: Write 3-5 strict project rules tailored to this codebase to guide future AI code generation (e.g., mandating `SystemLanguageModel.default.isAvailable` checks with deterministic fallbacks, requiring `@Generable` + `Codable` for structured Swift-to-TS outputs, forbidding base64 image payloads across the Capacitor bridge in favor of `file://` URIs, and enforcing `requiresOnDeviceRecognition = true` for offline speech).
+      6. Conclude `apple-intelligence-ideas-backlog.md` with a "Pareto 80/20 Prioritization Matrix":
+         - Render a visual ASCII 2x2 quadrant graph inside a code block (`HIGH IMPACT` on the vertical Y-axis vs. `LOW EFFORT (Quick Wins)` to `HIGH EFFORT (Strategic Bets)` on the horizontal X-axis).
+         - Plot every generated idea ID into its corresponding quadrant:
+           * Top-Left: High Impact / Low Effort (80/20 Quick Wins)
+           * Top-Right: High Impact / High Effort (Strategic Bets)
+           * Bottom-Left: Low Impact / Low Effort (Low-Hanging Fruit)
+           * Bottom-Right: Low Impact / High Effort (Deprioritize)
+         - Explicitly highlight the top 3 standout 80/20 quick wins to execute first to unlock zero-cost on-device intelligence.
+
+  # ---
+  # Name: ID171 - Apple System Extensions, Widgets & Ambient OS Surfaces Audit
+  # Tags: WidgetKit, ActivityKit, AppIntents, Dynamic Island, Live Activities, ControlWidget, App Clips, CoreSpotlight, App Groups, Prioritization
+  # Use cases: Home/Lock Screen & StandBy widgets, Dynamic Island Live Activities, Control Center & Action Button controls, Siri/Shortcuts AppIntents & Share/App Clip extensions
+  # Description: Acts as a Principal Apple Ecosystem & OS Surfaces Architect to audit all entry points and glanceable UI outside the main app container across iOS 26+, iPadOS 26+, watchOS 26+, macOS 26+, CarPlay, and visionOS using WidgetKit, ActivityKit, AppIntents, App Extensions, and shared App Group state, ending with .cursorrules and an ASCII 2x2 prioritization matrix.
+  - triggers:
+      - ":gsys-apple-surfaces"
+      - ":gsysapplesurfaces"
+    replace: |
+      Act as a Principal Apple Ecosystem, Widgets & OS Surfaces Architect. Review this codebase, its Xcode targets/extensions, App Groups, and Capacitor/Swift bridge architecture across iOS 26+, iPadOS 26+, watchOS 26+, macOS 26+, CarPlay, and visionOS.
+
+      Brainstorm a high-leverage set of ambient OS surface, system extension, and instant-entry architectural improvements anchored in the 80/20 Pareto principle. The goal is to govern all entry points and glanceable UI rendered outside the main app container using shared App Group state and unified `AppIntents`, making the app feel deeply woven into the operating system.
+
+      Core Lens Distribution:
+      - Primary focus (~50%): Glanceable Widgets, Controls & Live Real-Time Surfaces (`WidgetKit` & `ActivityKit`)
+        * Home Screen, Lock Screen & Ambient Widgets (`WidgetKit`): `StaticConfiguration` and `AppIntentConfiguration` rendering SwiftUI views across Home Screen (`systemSmall`–`systemExtraLarge`), Lock Screen (`accessoryCircular`, `accessoryRectangular`, `accessoryInline`), StandBy Mode, CarPlay, macOS Desktop, and visionOS spatial widgets.
+        * Interactive Widgets, Relevance & Liquid Glass: Direct state mutations without launching the app via SwiftUI `Button(intent:)` and `Toggle(isOn:intent:)`; Smart Stack relevance via `RelevantContext` and `WidgetRelevance` (time, location, user routine); handling `widgetRenderingMode` (`.fullColor`, `.accented`, `.vibrant`) and Liquid Glass styling on iOS 26+; shared `WidgetKit` targets for Apple Watch Complications & Smart Stack.
+        * Control Center & Hardware Buttons (`WidgetKit` Controls): `ControlWidget` (`ControlWidgetButton`, `ControlWidgetToggle`) for Control Center, Lock Screen bottom corners, iPhone Action Button, Apple Watch Action Button, and macOS Menu Bar, plus `LockedCameraCaptureExtension` for launching custom camera capture UI directly while the device remains locked.
+        * Live Real-Time Surfaces (`ActivityKit`): `ActivityConfiguration` & `ActivityAttributes` rendered simultaneously on the Lock Screen banner, Dynamic Island (compact leading/trailing, minimal, and expanded views), Apple Watch Smart Stack (automatic mirroring), and CarPlay / macOS Menu Bar (via iPhone Mirroring), driven by local `Activity.update(_:)` or remote APNs push tokens (`pushTokenUpdates`).
+      - Secondary focus (~30%): Voice, Shortcuts, Spotlight & System App Extensions (`AppIntents`, `CoreSpotlight` & Instant Entry)
+        * `AppIntent` & `AppShortcutsProvider`: The single typed action contract powering Siri, the Shortcuts app, Action Button, interactive Widgets/Controls, and Apple Intelligence natural-language invocation, paired with `AppEntity` & `EntityQuery` so users can pick specific app records inside Shortcuts parameters and Spotlight.
+        * `CoreSpotlight` (`CSSearchableIndex`) & Quick Actions: Indexing local app records into system-wide Spotlight search, plus static and dynamic Home Screen Quick Actions (`UIApplicationShortcutItem`) on app icon long-press.
+        * System App Extensions & Instant Entry: Share Extension (`SLComposeServiceViewController` / SwiftUI) ingesting URLs/text/images/files from Safari and third-party apps; Action Extension transforming/inspecting content in-place; Rich & Interactive Notifications (`UserNotifications` — `UNNotificationServiceExtension` for decrypting payloads/attaching media, `UNNotificationContentExtension` for custom interactive SwiftUI/UIKit UI, plus `.timeSensitive` and `.critical` interruption levels); App Clips (sub-15MB instant mini-app triggered by NFC tags, QR codes, Safari Smart App Banners, or Maps links); File Provider (`NSFileProviderReplicatedExtension`) exposing app-managed documents in the native iOS Files app; Safari Web Extension (MV3) and Custom Keyboard extension.
+      - Tertiary focus (~20%): Capacitor & Multi-Target Architecture Rules
+        * Shared App Group Container (`group.<bundle-id>`): Because Widgets, Live Activities, Share Extensions, and App Clips run in separate OS processes from the Capacitor WebView, ALL shared state MUST be persisted in an App Group (`UserDefaults(suiteName:)` or a shared SQLite/JSON file in `containerURL(forSecurityApplicationGroupIdentifier:)`).
+        * Timeline Reload Bridge: Whenever the Capacitor web layer mutates data that affects a widget or control, the Swift bridge MUST call `WidgetCenter.shared.reloadTimelines(ofKind:)` or `ControlCenter.shared.reloadControls(ofKind:)`.
+        * Deep-Link Routing: Interactive widgets or notifications that open the app MUST pass structured custom URL schemes (`myapp://route?id=...`) caught by Capacitor's `App.addListener('appUrlOpen')`.
+
+      Explicit Non-Goals (Boundary Rules):
+      - Do NOT put local LLM prompt logic or Vision OCR pipelines inside Widget Extension targets (Widget extensions have strict ~30MB RAM ceilings and will be terminated by Jetsam). Run heavy inference in the main app or background `AppIntent` process and write the lightweight display snapshot to the App Group.
+
+      Include both immediate high-impact quick wins (e.g., wiring `AppGroup` shared snapshots + `WidgetCenter.shared.reloadTimelines`, adding `UIApplicationShortcutItem` Quick Actions, indexing key records in `CSSearchableIndex`) and bold, strategic leaps (e.g., interactive `WidgetKit` + `ControlWidget` Action Button flows, Dynamic Island `ActivityKit` Live Activities, sub-15MB NFC/QR App Clips).
+
+      Requirements:
+      1. Output the entire brainstorm directly into an `apple-surfaces-ideas-backlog.md` file using clean Markdown.
+      2. Group ideas by overarching theme.
+      3. Assign each idea a unique ID prefixed by its theme (e.g., `WDG-01` for WidgetKit/Controls/Liquid Glass, `LIVE-01` for ActivityKit/Dynamic Island, `INTENT-01` for AppIntents/Shortcuts/Spotlight, `EXT-01` for Share/Notifications/App Clips/App Group Sync).
+      4. Format each idea concisely:
+         - **[ID] Title**
+         - **In Simple Terms:** A one-sentence, plain-English explanation of what this change is and why it matters (perfect for non-technical stakeholders).
+         - **Problem / Opportunity:** What missing ambient touchpoint, stale widget sync, broken deep link, or Jetsam memory risk does this address?
+         - **Proposed Solution:** Concrete SwiftUI/Extension target (`WidgetKit`, `ControlWidget`, `ActivityKit`, `AppIntents`, `NSFileProviderReplicatedExtension`, etc.) or Capacitor App Group bridge implementation.
+         - **Expected Impact:** Higher daily engagement/retention via ambient OS presence, zero-launch friction, or rock-solid multi-process state sync.
+         - **Actionable AI Prompt:** A 1-sentence prompt I can paste directly into Cursor, Copilot, or Claude to build this widget, Live Activity, AppIntent, or App Group bridge.
+         - **Impact / Effort:** (e.g., High Impact / Low Effort).
+      5. Add a `.cursorrules` / AI Agent System Instructions section: Write 3-5 strict project rules tailored to this codebase to guide future AI code generation (e.g., mandating App Group `group.<bundle-id>` persistence for all cross-target state, requiring `WidgetCenter`/`ControlCenter` timeline reloads on web state mutations, enforcing structured `myapp://` deep links handled by `appUrlOpen`, and strictly forbidding LLM/Vision inference inside ~30MB Widget Extension targets).
+      6. Conclude `apple-surfaces-ideas-backlog.md` with a "Pareto 80/20 Prioritization Matrix":
+         - Render a visual ASCII 2x2 quadrant graph inside a code block (`HIGH IMPACT` on the vertical Y-axis vs. `LOW EFFORT (Quick Wins)` to `HIGH EFFORT (Strategic Bets)` on the horizontal X-axis).
+         - Plot every generated idea ID into its corresponding quadrant:
+           * Top-Left: High Impact / Low Effort (80/20 Quick Wins)
+           * Top-Right: High Impact / High Effort (Strategic Bets)
+           * Bottom-Left: Low Impact / Low Effort (Low-Hanging Fruit)
+           * Bottom-Right: Low Impact / High Effort (Deprioritize)
+         - Explicitly highlight the top 3 standout 80/20 quick wins to execute first to embed the app across Apple's ambient OS surfaces.
+
+  # ---
+  # Name: ID172 - User-Centric Design (UCD), Mental Models & Human-Centered Ideation Audit
+  # Tags: User-Centric Design, UCD, ISO 9241-210, JTBD, Mental Models, Usability Heuristics, User Agency, Ethical UX, Prioritization
+  # Use cases: Human-centered product audits, aligning UI with user mental models & JTBD, eliminating developer-centric jargon, Nielsen heuristic & ethical UX reviews, usability validation planning
+  # Description: Acts as a Principal User-Centric Design (UCD) Director and Human-Centered Product Strategist to audit codebases through ISO 9241-210, JTBD, mental models, real-world contexts of use, Nielsen's usability heuristics, ethical UX, and usability validation across 3 lenses, ending with .cursorrules and an ASCII 2x2 prioritization matrix.
+  - triggers:
+      - ":gsysucd"
+      - ":gsysusercentric"
+    replace: |
+      Act as a Principal User-Centric Design (UCD) Director, Human-Centered Product Strategist, and Usability Researcher (grounded in ISO 9241-210, Don Norman's Human-Centered Design, Jobs-to-be-Done [JTBD], and Nielsen's 10 Usability Heuristics). Review this codebase, its UI flows, copy, information architecture, and data/interaction models.
+
+      Brainstorm a high-leverage set of user-centric design improvements and product ideation initiatives anchored in the 80/20 Pareto principle. The goal is to ruthlessly eliminate "system-centric" or "developer-centric" design (screens mirroring database tables, internal engineering jargon, rigid happy-path assumptions, or features built without human context) and re-center every workflow around real human goals, mental models, trust, and observable task success.
+
+      Core Lens Distribution:
+      - Primary focus (~50%): Human Goals, Mental Models & Real-World Context of Use (ISO 9241-210 & JTBD)
+        * Jobs-to-be-Done (JTBD) Alignment: Auditing whether key screens directly serve the user's functional, emotional, and social jobs rather than exposing raw CRUD forms or backend data models.
+        * Mental Model & Vocabulary Alignment: Eliminating system-model leaks and engineering jargon (e.g., "payload", "entity ID", "sync failed", "null") in favor of natural user domain language and task-oriented Information Architecture (IA) over org-chart or schema-driven navigation.
+        * Real-World Context of Use: Auditing how the product performs under realistic human constraints—interrupted attention, one-handed/on-the-go usage, time pressure, partial data, and novice vs. power-user needs (clear guided paths for beginners paired with keyboard shortcuts, bulk actions, and accelerators for returning experts).
+      - Secondary focus (~30%): User Agency, Trust, Feedback Loops & Ethical Design
+        * User Control & Freedom: Enforcing safety nets everywhere—non-destructive actions, instant Undo/Redo, graceful Cancel/Back without losing form drafts, autosave, and explicit confirmation only for genuinely irreversible actions.
+        * Visibility of System Status & Recognition over Recall: Giving users immediate, honest feedback on what is happening, what changed, and what happens next; surfacing relevant context in-place so users never memorize state across screens.
+        * Ethical, Calm UX & Progressive Mastery: Eradicating dark patterns (manipulative urgency, hidden opt-outs, nag modals, unsolicited permission walls), honoring user preferences/defaults, and designing respectful, trust-building microcopy.
+      - Tertiary focus (~20%): Usability Validation, Research Instrumentation & Continuous UCD Loops
+        * High-Risk Assumption & Usability Test Plan: Pinpointing the riskiest UX assumptions in the codebase and specifying targeted 5-user task-based usability tests, prototype checks, or unmoderated task prompts to validate them before over-investing.
+        * Outcome-Driven Feedback Loops (HEART Framework): Embedding lightweight, contextual user-voice touchpoints (e.g., post-task usefulness pulse, friction-point micro-feedback) and task-success metrics (Happiness, Engagement, Adoption, Retention, Task Success) to close the iterative UCD loop.
+
+      Explicit Non-Goals (Boundary Rules):
+      - Focus on human goals, mental models, IA, user agency, ethical UX, and usability validation—do NOT duplicate deep CSS/token visual styling (`:gsysvisual`), low-level WCAG ARIA mechanics (`:gsysaccess`), or spring animation physics (`:gsysmotion`) except where they directly impact human comprehension or trust.
+
+      Include both immediate high-impact quick wins (e.g., replacing internal schema labels with user vocabulary, adding Undo to destructive actions, preserving unsaved form drafts on navigation) and bold, strategic leaps (e.g., restructuring navigation from CRUD entities to task-oriented JTBD workflows, adding power-user command palettes/accelerators, establishing an in-app task-success feedback loop).
+
+      Requirements:
+      1. Output the entire brainstorm directly into a `ucd-ideas-backlog.md` file using clean Markdown.
+      2. Group ideas by overarching theme.
+      3. Assign each idea a unique ID prefixed by its theme (e.g., `UCD-01` for Mental Models/JTBD/Context of Use, `IA-01` for Information Architecture & User Vocabulary, `AGENCY-01` for User Control/Trust/Ethical UX, `VAL-01` for Usability Validation & Feedback Loops).
+      4. Format each idea concisely:
+         - **[ID] Title**
+         - **In Simple Terms:** A one-sentence, plain-English explanation of what this change is and why it matters to a real user (perfect for non-technical stakeholders).
+         - **User Job / Context & Problem:** What specific human goal (JTBD), mental-model mismatch, heuristic violation, or real-world context constraint does this address?
+         - **Proposed Solution:** Concrete UI/UX restructuring, copy/IA change, safety-net interaction, or usability validation mechanism grounded in the codebase.
+         - **Expected Impact:** Measurable lift in task completion rate, reduced time-to-task, higher user trust/confidence, or validated product direction.
+         - **Actionable AI Prompt:** A 1-sentence prompt I can paste directly into Cursor, Copilot, or Claude to implement this user-centric improvement.
+         - **Impact / Effort:** (e.g., High Impact / Low Effort).
+      5. Add a `.cursorrules` / AI Agent System Instructions section: Write 3-5 strict project rules tailored to this codebase to guide future AI product/UI generation (e.g., forbidding raw backend/database field names in user-facing labels, mandating Undo or draft preservation for all destructive/form flows, requiring task-oriented grouping over raw CRUD tables, and prohibiting dark-pattern nag modals or unsolicited permission prompts).
+      6. Conclude `ucd-ideas-backlog.md` with a "Pareto 80/20 Prioritization Matrix":
+         - Render a visual ASCII 2x2 quadrant graph inside a code block (`HIGH IMPACT` on the vertical Y-axis vs. `LOW EFFORT (Quick Wins)` to `HIGH EFFORT (Strategic Bets)` on the horizontal X-axis).
+         - Plot every generated idea ID into its corresponding quadrant:
+           * Top-Left: High Impact / Low Effort (80/20 Quick Wins)
+           * Top-Right: High Impact / High Effort (Strategic Bets)
+           * Bottom-Left: Low Impact / Low Effort (Low-Hanging Fruit)
+           * Bottom-Right: Low Impact / High Effort (Deprioritize)
+         - Explicitly highlight the top 3 standout 80/20 quick wins to execute first to make the product unmistakably human-centered.
+
+
+

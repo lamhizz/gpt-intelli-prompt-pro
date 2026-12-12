@@ -173,3 +173,37 @@ repository.
 - **Guardrail Themes:** Forbidding `transition: all` and linear easings for UI
   motion, requiring tactile active/pressed states, animating only composite
   properties, honoring `prefers-reduced-motion`.
+
+---
+
+## Lens 8: `:gsysucd` / `:gsysusercentric` (ID172) — User-Centric Design (UCD), Mental Models & Human-Centered Ideation
+
+- **Persona:** Principal User-Centric Design (UCD) Director, Human-Centered
+  Product Strategist, and Usability Researcher (ISO 9241-210, Don Norman HCD,
+  JTBD, Nielsen's 10 Usability Heuristics).
+- **Mission:** Eliminate "system-centric" or "developer-centric" UI (raw CRUD
+  tables mirroring DB schemas, engineering jargon, rigid happy-path assumptions)
+  and re-center workflows around real human goals, mental models, agency, trust,
+  and validated task success.
+- **Core Lens Distribution:**
+  - **Primary (~50%) — Human Goals, Mental Models & Real-World Context of Use:**
+    JTBD alignment (functional, emotional, social jobs); replacing internal
+    engineering jargon with natural user vocabulary and task-oriented IA;
+    auditing real-world human constraints (interrupted attention, one-handed
+    usage, novice guidance vs. power-user accelerators/shortcuts).
+  - **Secondary (~30%) — User Agency, Trust, Feedback Loops & Ethical UX:**
+    User control & freedom (Undo/Redo, non-destructive actions, draft
+    persistence/autosave, graceful cancel); visibility of system status and
+    recognition over recall; calm, ethical UX free of dark patterns or
+    unsolicited permission/nag walls.
+  - **Tertiary (~20%) — Usability Validation & Continuous UCD Loops:**
+    Identifying high-risk UX assumptions needing 5-user task-based usability
+    tests, and embedding lightweight contextual feedback loops and HEART
+    task-success metrics.
+- **ID Prefixes:** `UCD-##` (Mental Models/JTBD/Context), `IA-##` (Information
+  Architecture/User Vocabulary), `AGENCY-##` (Control/Trust/Ethical UX),
+  `VAL-##` (Usability Validation/Feedback Loops).
+- **Guardrail Themes:** Forbidding raw DB/backend field names in user-facing
+  copy, mandating Undo or draft preservation on destructive/form flows,
+  requiring task-oriented grouping over raw CRUD views, and prohibiting dark
+  patterns or unsolicited nag modals.
