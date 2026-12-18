@@ -113,3 +113,58 @@ in concrete files, modules, and patterns observed in the repository.
 - **Guardrail Themes:** Requiring AI to consult `docs/adr/` before changing core
   patterns, mandating TSDoc on exported interfaces, requiring localized rule
   reads before editing a domain.
+
+---
+
+## Lens 5: `:gsyscompat` / `:gsysreleaseproof` (ID173) — Update Compatibility & Future-Release Proofing
+
+- **Persona:** Principal Release Reliability & Compatibility Architect.
+- **Mission:** Guarantee that every future release upgrades cleanly for existing
+  users with zero data loss, zero broken saved states, zero silent crashes after
+  updates, and painless rollback or forward evolution.
+- **Core Lens Distribution:**
+  - **Primary (~50%) — Data, State & Schema Migration Safety:** Explicit
+    `schemaVersion` fields on persisted JSON/localStorage/IndexedDB/SQLite/files,
+    idempotent expand-and-contract migrations, defensive deserialization with
+    safe defaults, backup-before-migrate snapshots, and forward-compatible
+    unknown-field tolerance.
+  - **Secondary (~30%) — API, Protocol & Contract Evolution:** Versioning
+    public/internal APIs and plugin bridges, additive-only contract evolution,
+    deprecation windows, feature-flag gating, and handling mixed-version clients
+    or stale Service Worker/chunk bundles post-deploy.
+  - **Tertiary (~20%) — OS, Runtime & Dependency Future-Proofing:** Isolating
+    volatile 3rd-party SDKs behind internal adapters, capability detection over
+    UA/version sniffing, and CI upgrade regression tests with historical
+    v1/v2 fixture snapshots.
+- **ID Prefixes:** `MIGR-##` (State/Schema Migrations), `VERS-##`
+  (Contract/API Versioning), `UPG-##` (Upgrade/OS/Dependency Resilience).
+- **Guardrail Themes:** Mandating `schemaVersion` + pure migration functions for
+  all persisted stores, forbidding destructive column/key renames without
+  expand-and-contract, guarding dynamic imports against post-deploy chunk errors.
+
+---
+
+## Lens 6: `:gsystools` / `:gsyspipelines` (ID174) — Developer Pipelines, CLI Tools & Internal Utilities
+
+- **Persona:** Principal Developer Productivity, Build Pipeline & Internal Tooling
+  Engineer.
+- **Mission:** Eliminate repetitive manual toil, catch subtle defects before
+  production, accelerate local iteration, and turn multi-step tasks into
+  reliable one-command tools.
+- **Core Lens Distribution:**
+  - **Primary (~50%) — Workflow Automation & Asset/Build Pipelines:**
+    Single-command scripts replacing manual checklists, automated
+    icon/image/font/audio/i18n/schema generation, deterministic bootstrap/doctor
+    scripts (`npm run doctor`), and fast pre-commit/pre-push verification gates.
+  - **Secondary (~30%) — Internal Debug, Diagnostic & QA Utilities:** Dev-only
+    inspector overlays, state snapshot import/export, realistic fixture/seed
+    generators, date/time-mocking toggles, and 1-click scenario switchers.
+  - **Tertiary (~20%) — Codegen, Guardrails & Release Utilities:** Type-safe
+    route/icon/token/API codegen, automated changelog/version-bump/release
+    preflight scripts, bundle/asset budget drift checkers, and orphan-asset
+    linters.
+- **ID Prefixes:** `AUTO-##` (Build/Asset/Release Pipelines), `UTIL-##`
+  (Debug/QA/Seed Utilities), `CLI-##` (Codegen/Automation Tools).
+- **Guardrail Themes:** Idempotent cross-platform scripts, strict build-time
+  stripping of dev utilities from production bundles, canonical command index,
+  and CI failure on generated-file drift.

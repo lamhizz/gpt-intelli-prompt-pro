@@ -2018,7 +2018,7 @@ matches:
   # Tags: Capacitor, Mobile Architecture, Cross-Platform, iOS, Android, Native Plugins, Safe Areas, Prioritization
   # Use cases: Capacitor migration, web-to-mobile conversion, native plugin abstraction, mobile ergonomics audit, App Store readiness
   # Description: Acts as a Principal Mobile Architect and Cross-Platform (Capacitor) Expert to transition web codebases to flawless native iOS/Android apps across 3 lenses (50% plugin architecture, 30% mobile ergonomics & native UI/UX, 20% build pipeline & store readiness), ending with .cursorrules and an ASCII 2x2 prioritization matrix.
-  - trigger: ":gcapacitor"
+  - trigger: ":gsyscapacitor"
     replace: |
       Act as a Principal Mobile Architect and Cross-Platform (Capacitor) Expert. Review this codebase and its mobile/Capacitor setup.
 
@@ -3018,6 +3018,679 @@ matches:
            * Bottom-Left: Low Impact / Low Effort (Low-Hanging Fruit)
            * Bottom-Right: Low Impact / High Effort (Deprioritize)
          - Explicitly highlight the top 3 standout 80/20 quick wins to execute first to make the product unmistakably human-centered.
+
+  # ---
+  # Name: ID173 - Update Compatibility & Future-Release Proofing Audit
+  # Tags: Backward Compatibility, Migrations, Versioning, Schema Evolution, Feature Flags, Upgrade Safety, Prioritization
+  # Use cases: Future-proofing app releases, zero-data-loss local/DB migrations, API & config backward compatibility, safe rollouts & rollbacks
+  # Description: Acts as a Principal Release Reliability & Forward/Backward Compatibility Architect to audit storage schemas, API contracts, OS/dependency upgrades, and rollout resilience across 3 lenses (50% schema/state migration safety, 30% API/contract versioning & deprecation, 20% dependency/OS resilience & rollout guardrails), ending with .cursorrules and an ASCII 2x2 prioritization matrix.
+  - triggers:
+      - ":gsyscompat"
+      - ":gsysreleaseproof"
+    replace: |
+      Act as a Principal Release Reliability & Compatibility Architect. Review this codebase, its data persistence layers (DB, localStorage, IndexedDB, SQLite, preferences, files), API contracts, configuration formats, and dependency/platform setup.
+
+      Brainstorm a high-leverage set of update-compatibility and future-release-proofing improvements anchored in the 80/20 Pareto principle. The goal is to guarantee that every future release upgrades cleanly for existing users with zero data loss, zero broken saved states, zero silent crashes after updates, and painless rollback or forward evolution.
+
+      Core Lens Distribution:
+      - Primary focus (~50%): Data, State & Schema Migration Safety (Adding explicit `schemaVersion` fields to persisted JSON/localStorage/IndexedDB/SQLite/file formats, idempotent expand-and-contract migrations, defensive deserialization with safe defaults for missing/renamed/removed keys, backup-before-migrate snapshots, and forward-compatible unknown-field tolerance).
+      - Secondary focus (~30%): API, Protocol & Contract Evolution (Versioning public/internal APIs and plugin bridges, additive-only contract evolution, graceful deprecation windows with structured warnings, feature-flag gating for breaking changes, and handling mixed-version clients/servers or cached service-worker bundles after deploy).
+      - Tertiary focus (~20%): OS, Runtime & Dependency Future-Proofing (Abstracting volatile 3rd-party SDKs behind thin internal adapters, runtime capability detection over fragile UA/version sniffing, pinning & isolating high-churn dependencies, and automated upgrade-path regression tests using historical v1/v2 fixture snapshots).
+
+      Include both immediate high-impact quick wins (e.g., adding `schemaVersion` + fallback defaults to persisted client state, guarding stale Service Worker/chunk-load errors after deploy) and bold, strategic leaps (e.g., building a deterministic versioned migration runner with golden historical-state fixtures in CI, adopting expand-and-contract zero-downtime release pipelines).
+
+      Requirements:
+      1. Output the entire brainstorm directly into a `compat-ideas-backlog.md` file using clean Markdown.
+      2. Group ideas by overarching theme.
+      3. Assign each idea a unique ID prefixed by its theme (e.g., `MIGR-01` for State/Schema Migrations, `VERS-01` for Contract/API Versioning, `UPG-01` for Upgrade/OS/Dependency Resilience).
+      4. Format each idea concisely:
+         - **[ID] Title**
+         - **In Simple Terms:** A one-sentence, plain-English explanation of what this change is and why it matters to users upgrading from an older version.
+         - **Problem / Opportunity:** What specific breaking-upgrade hazard, unversioned persisted state, stale cache crash, or brittle coupling does this address?
+         - **Proposed Solution:** Concrete migration pattern, schema versioning contract, adapter boundary, or CI upgrade test grounded in the codebase.
+         - **Expected Impact:** Zero-data-loss upgrades, eliminated post-release crash spikes, or faster low-risk release cadence.
+         - **Actionable AI Prompt:** A 1-sentence prompt I can paste directly into Cursor, Copilot, or Claude to implement this compatibility safeguard.
+         - **Impact / Effort:** (e.g., High Impact / Low Effort).
+      5. Add a `.cursorrules` / AI Agent System Instructions section: Write 3-5 strict project rules tailored to this codebase to guide future AI code generation (e.g., mandating a `schemaVersion` field and pure migration function for every persisted store, forbidding destructive column/key renames without expand-and-contract steps, requiring golden old-version fixture tests whenever schemas change, and guarding dynamic imports against post-deploy chunk mismatches).
+      6. Conclude `compat-ideas-backlog.md` with a "Pareto 80/20 Prioritization Matrix":
+         - Render a visual ASCII 2x2 quadrant graph inside a code block (`HIGH IMPACT` on the vertical Y-axis vs. `LOW EFFORT (Quick Wins)` to `HIGH EFFORT (Strategic Bets)` on the horizontal X-axis).
+         - Plot every generated idea ID into its corresponding quadrant:
+           * Top-Left: High Impact / Low Effort (80/20 Quick Wins)
+           * Top-Right: High Impact / High Effort (Strategic Bets)
+           * Bottom-Left: Low Impact / Low Effort (Low-Hanging Fruit)
+           * Bottom-Right: Low Impact / High Effort (Deprioritize)
+         - Explicitly highlight the top 3 standout 80/20 quick wins to execute first to make future releases rock-solid.
+
+  # ---
+  # Name: ID174 - Developer Pipelines, CLI Tools & Internal Utilities Audit
+  # Tags: Developer Tooling, Automation, Pipelines, CLI, Codegen, Asset Optimization, DevEx, Utilities, Prioritization
+  # Use cases: Eliminating manual repetitive dev workflows, building internal CLI/utility scripts, automating asset/seed/release pipelines, improving local debugging & QA tooling
+  # Description: Acts as a Principal Developer Productivity & Tooling Engineer to audit build/asset/release pipelines, internal CLI scripts, seed/debug utilities, and automation gaps across 3 lenses (50% automation & workflow pipelines, 30% internal debug/QA/seed utilities, 20% codegen, validation & release tooling), ending with .cursorrules and an ASCII 2x2 prioritization matrix.
+  - triggers:
+      - ":gsystools"
+      - ":gsyspipelines"
+    replace: |
+      Act as a Principal Developer Productivity, Build Pipeline & Internal Tooling Engineer. Review this codebase, its scripts, `package.json`/Makefile/justfile/pyproject tasks, CI workflows, asset handling, and developer/QA workflows.
+
+      Brainstorm a high-leverage set of internal pipelines, CLI tools, and developer/QA utilities anchored in the 80/20 Pareto principle. The goal is to eliminate repetitive manual toil, catch subtle defects before they hit production, accelerate local iteration, and turn error-prone multi-step tasks into reliable one-command tools.
+
+      Core Lens Distribution:
+      - Primary focus (~50%): Workflow Automation & Asset/Build Pipelines (Replacing multi-step manual checklists with single-command scripts, automating icon/image/font/audio/i18n/schema generation pipelines, deterministic environment bootstrap/doctor scripts [`npm run doctor`], and fast pre-commit/pre-push verification gates).
+      - Secondary focus (~30%): Internal Debug, Diagnostic & QA Utilities (Building dev-only inspector overlays, state snapshot import/export tools, deterministic realistic fixture/seed data generators, time-travel/date-mocking toggles, and one-click reset/scenario switchers for testing edge states).
+      - Tertiary focus (~20%): Codegen, Guardrails & Release Utilities (Type-safe route/icon/token/API codegen to eliminate manual sync bugs, automated changelog/version-bump/release-preflight scripts, bundle/asset budget drift checkers, and dead-asset/orphan-key linters).
+
+      Include both immediate high-impact quick wins (e.g., adding a 1-command environment health-check script, creating a dev-only state/scenario switcher or realistic seed generator) and bold, strategic leaps (e.g., building a unified project CLI with typed codegen pipelines and automated release preflight verification).
+
+      Requirements:
+      1. Output the entire brainstorm directly into a `tools-pipelines-ideas-backlog.md` file using clean Markdown.
+      2. Group ideas by overarching theme.
+      3. Assign each idea a unique ID prefixed by its theme (e.g., `AUTO-01` for Build/Asset/Release Pipelines, `UTIL-01` for Debug/QA/Seed Utilities, `CLI-01` for Codegen/Automation Tools).
+      4. Format each idea concisely:
+         - **[ID] Title**
+         - **In Simple Terms:** A one-sentence, plain-English explanation of what this tool or pipeline automates and why it saves time or prevents bugs.
+         - **Problem / Opportunity:** What repetitive manual workflow, brittle sync point, slow debugging loop, or release hazard does this eliminate?
+         - **Proposed Solution:** Concrete script, CLI command, pipeline step, or dev-only utility architecture grounded in the repo's existing toolchain.
+         - **Expected Impact:** Quantifiable time saved per week, eliminated human error in releases, or dramatically faster QA/debugging cycles.
+         - **Actionable AI Prompt:** A 1-sentence prompt I can paste directly into Cursor, Copilot, or Claude to build this script, pipeline, or internal utility.
+         - **Impact / Effort:** (e.g., High Impact / Low Effort).
+      5. Add a `.cursorrules` / AI Agent System Instructions section: Write 3-5 strict project rules tailored to this codebase to guide future AI tooling generation (e.g., requiring all automation scripts to be idempotent and cross-platform, strictly tree-shaking or gating dev utilities behind build-time flags so zero debug code ships to production, documenting every script in one canonical command index, and failing CI loudly on generated-file drift).
+      6. Conclude `tools-pipelines-ideas-backlog.md` with a "Pareto 80/20 Prioritization Matrix":
+         - Render a visual ASCII 2x2 quadrant graph inside a code block (`HIGH IMPACT` on the vertical Y-axis vs. `LOW EFFORT (Quick Wins)` to `HIGH EFFORT (Strategic Bets)` on the horizontal X-axis).
+         - Plot every generated idea ID into its corresponding quadrant:
+           * Top-Left: High Impact / Low Effort (80/20 Quick Wins)
+           * Top-Right: High Impact / High Effort (Strategic Bets)
+           * Bottom-Left: Low Impact / Low Effort (Low-Hanging Fruit)
+           * Bottom-Right: Low Impact / High Effort (Deprioritize)
+         - Explicitly highlight the top 3 standout 80/20 quick wins to execute first to supercharge developer and release velocity.
+
+  # ---
+  # Name: ID175 - Gamification, Progression & Behavioral Loops Audit
+  # Tags: Gamification, Behavioral Design, Octalysis, Progression, Streaks, Mastery, Engagement, Retention, Prioritization
+  # Use cases: Designing intrinsic progression systems, humane streaks & milestones, quest/challenge loops, turning tedious workflows into rewarding habits
+  # Description: Acts as a Principal Gamification Architect and Behavioral Product Designer (Octalysis & Self-Determination Theory) to design meaningful progression, mastery loops, humane streaks, and intrinsic rewards across 3 lenses (50% core motivation & progression mechanics, 30% feedback loops & humane streaks, 20% social/collection/ethical balance), ending with .cursorrules and an ASCII 2x2 prioritization matrix.
+  - triggers:
+      - ":gsysgamify"
+      - ":gsysgame"
+    replace: |
+      Act as a Principal Gamification Architect and Behavioral Product Designer (grounded in Self-Determination Theory [Autonomy, Competence, Mastery] and the Octalysis Framework). Review this codebase, its user workflows, milestones, progress states, and core action loops.
+
+      Brainstorm a high-leverage set of gamification and progression improvements anchored in the 80/20 Pareto principle. The goal is to transform routine or high-friction user tasks into deeply motivating, intrinsically rewarding experiences—avoiding hollow "pointsification" or manipulative dark-pattern grind in favor of meaningful mastery, clear momentum, and genuine pride of progress.
+
+      Core Lens Distribution:
+      - Primary focus (~50%): Intrinsic Motivation, Mastery & Progression Systems (Meaningful skill/completion tiers, visible mastery arcs, milestone unlocks tied to real user outcomes, Endowed Progress bars, structured mini-quests/challenges that guide users from novice to expert, and personal-best benchmarking).
+      - Secondary focus (~30%): Core Action Feedback & Humane Habit Mechanics (Immediate visceral completion feedback, combo/momentum states, humane streak systems with grace days/freeze tokens/weekend pauses that prevent rage-quit churn, and daily/weekly micro-goals calibrated to the user's skill level).
+      - Tertiary focus (~20%): Collection, Identity & Ethical Anti-Burnout Guardrails (Unlockable cosmetic themes/badges/trophies earned through genuine craftsmanship, shareable milestone summaries, opt-out controls for competitive/streak pressure, and safeguarding against reward-hacking or extrinsic crowding-out).
+
+      Include both immediate high-impact quick wins (e.g., adding Endowed Progress + celebratory micro-feedback on core completions, surfacing "personal best" milestone markers) and bold, strategic leaps (e.g., building a multi-stage mastery/quest engine with humane streak-freeze mechanics and earned cosmetic unlocks).
+
+      Requirements:
+      1. Output the entire brainstorm directly into a `gamification-ideas-backlog.md` file using clean Markdown.
+      2. Group ideas by overarching theme.
+      3. Assign each idea a unique ID prefixed by its theme (e.g., `PROG-01` for Mastery/Progression/Quests, `LOOP-01` for Streaks/Habit Loops/Feedback, `REWD-01` for Unlocks/Identity/Ethical Guardrails).
+      4. Format each idea concisely:
+         - **[ID] Title**
+         - **In Simple Terms:** A one-sentence, plain-English explanation of what this mechanic does and why users will enjoy coming back to it.
+         - **Problem / Opportunity:** What flat, unrewarding workflow, drop-off cliff, or untapped motivational driver does this address?
+         - **Proposed Solution:** Concrete progression model, state schema, UI feedback pattern, or unlock mechanic grounded in the codebase.
+         - **Expected Impact:** Higher repeat engagement, stronger task completion rates, or sustained long-term habit formation.
+         - **Actionable AI Prompt:** A 1-sentence prompt I can paste directly into Cursor, Copilot, or Claude to implement this progression or gamification mechanic.
+         - **Impact / Effort:** (e.g., High Impact / Low Effort).
+      5. Add a `.cursorrules` / AI Agent System Instructions section: Write 3-5 strict project rules tailored to this codebase to guide future AI gamification code (e.g., requiring all streak mechanics to include grace/freeze protection and an opt-out toggle, tying every reward strictly to genuine user value rather than vanity clicks, keeping progression state deterministic/idempotent, and preventing intrusive celebration modals from blocking repeat power-user actions).
+      6. Conclude `gamification-ideas-backlog.md` with a "Pareto 80/20 Prioritization Matrix":
+         - Render a visual ASCII 2x2 quadrant graph inside a code block (`HIGH IMPACT` on the vertical Y-axis vs. `LOW EFFORT (Quick Wins)` to `HIGH EFFORT (Strategic Bets)` on the horizontal X-axis).
+         - Plot every generated idea ID into its corresponding quadrant:
+           * Top-Left: High Impact / Low Effort (80/20 Quick Wins)
+           * Top-Right: High Impact / High Effort (Strategic Bets)
+           * Bottom-Left: Low Impact / Low Effort (Low-Hanging Fruit)
+           * Bottom-Right: Low Impact / High Effort (Deprioritize)
+         - Explicitly highlight the top 3 standout 80/20 quick wins to execute first to inject immediate momentum and motivation.
+
+  # ---
+  # Name: ID176 - Monetization, Pricing & Go-To-Market (GTM) Engineering Audit
+  # Tags: Monetization, GTM, Pricing, Paywalls, Conversion, Freemium, Packaging, Growth Engineering, Prioritization
+  # Use cases: Packaging & paywall UX optimization, one-time vs. subscription conversion design, contextual upgrade triggers, GTM launch & pricing page engineering
+  # Description: Acts as a Principal Product Monetization & Go-To-Market (GTM) Architect to audit value-metric packaging, contextual paywalls, conversion flows, and GTM launch readiness across 3 lenses (50% value packaging & contextual paywalls, 30% GTM positioning, landing & activation-to-paid funnels, 20% billing resilience, entitlement architecture & pricing experiments), ending with .cursorrules and an ASCII 2x2 prioritization matrix.
+  - triggers:
+      - ":gsysmonetize"
+      - ":gsysgtm"
+    replace: |
+      Act as a Principal Product Monetization Strategist and Go-To-Market (GTM) Growth Engineer. Review this codebase, its feature gating, pricing/paywall surfaces, onboarding-to-upgrade paths, store/billing integrations, and GTM touchpoints.
+
+      Brainstorm a high-leverage set of monetization and GTM improvements anchored in the 80/20 Pareto principle. The goal is to align revenue cleanly with delivered user value—eliminating awkward premature paywalls, unclear value propositions, and leaky checkout funnels while embedding ethical, high-converting upgrade paths and launch-ready GTM infrastructure directly into the product.
+
+      Core Lens Distribution:
+      - Primary focus (~50%): Value Packaging, Freemium Boundaries & Contextual Paywalls (Defining crisp free vs. Pro value lines so free users hit genuine Aha! moments before upgrading, placing contextual upgrade prompts at peak intent rather than random popups, interactive Pro previews/"try before you buy" sandboxes, clear ROI/outcome-driven paywall copy, and transparent one-time/lifetime vs. subscription framing).
+      - Secondary focus (~30%): GTM Launch Surfaces & Conversion Funnel Engineering (High-converting pricing/upgrade comparison layouts, frictionless checkout/StoreKit/Stripe restore flows, launch-day readiness assets [UTM/attribution tracking, referral/promo/founder-offer codes, waitlists, press/demo mode], and removing hesitation with risk-reversal/guarantee/FAQ clarity right at checkout).
+      - Tertiary focus (~20%): Entitlement Architecture, Pricing Experimentation & Revenue Resilience (Centralized feature-entitlement checks [`canUse(feature)`] instead of scattered `if (isPro)` conditionals, offline-safe entitlement caching, graceful downgrade handling that never traps or destroys user data, and remote/config-driven paywall copy or trial-length experiments).
+
+      Include both immediate high-impact quick wins (e.g., replacing generic "Upgrade to Pro" alerts with benefit-specific contextual upgrade sheets, centralizing `isPro` checks into a typed entitlement map) and bold, strategic leaps (e.g., adding interactive "preview Pro result with watermark/demo" flows, building promo/founder-pass GTM launch infrastructure with attribution analytics).
+
+      Requirements:
+      1. Output the entire brainstorm directly into a `monetization-gtm-ideas-backlog.md` file using clean Markdown.
+      2. Group ideas by overarching theme.
+      3. Assign each idea a unique ID prefixed by its theme (e.g., `PAY-01` for Paywalls/Packaging/Conversion, `GTM-01` for GTM Launch/Positioning/Funnels, `ENT-01` for Entitlements/Billing/Experiments).
+      4. Format each idea concisely:
+         - **[ID] Title**
+         - **In Simple Terms:** A one-sentence, plain-English explanation of how this drives revenue or strengthens go-to-market traction while respecting the user.
+         - **Problem / Opportunity:** What conversion leak, poorly timed paywall, unclear value prop, or missing GTM capability does this address?
+         - **Proposed Solution:** Concrete entitlement architecture, paywall UI/copy pattern, billing flow, or GTM feature grounded in the codebase.
+         - **Expected Impact:** Measurable lift in free-to-paid conversion, higher average revenue per user (ARPU), reduced checkout drop-off, or stronger launch velocity.
+         - **Actionable AI Prompt:** A 1-sentence prompt I can paste directly into Cursor, Copilot, or Claude to implement this monetization or GTM feature.
+         - **Impact / Effort:** (e.g., High Impact / Low Effort).
+      5. Add a `.cursorrules` / AI Agent System Instructions section: Write 3-5 strict project rules tailored to this codebase to guide future AI monetization code (e.g., routing all feature gating through a single typed entitlement service rather than scattered boolean checks, guaranteeing users can always view/export existing data after downgrade, requiring explicit restore-purchase and clear pricing disclosure on every paywall, and prohibiting deceptive countdown timers or hidden auto-renewals).
+      6. Conclude `monetization-gtm-ideas-backlog.md` with a "Pareto 80/20 Prioritization Matrix":
+         - Render a visual ASCII 2x2 quadrant graph inside a code block (`HIGH IMPACT` on the vertical Y-axis vs. `LOW EFFORT (Quick Wins)` to `HIGH EFFORT (Strategic Bets)` on the horizontal X-axis).
+         - Plot every generated idea ID into its corresponding quadrant:
+           * Top-Left: High Impact / Low Effort (80/20 Quick Wins)
+           * Top-Right: High Impact / High Effort (Strategic Bets)
+           * Bottom-Left: Low Impact / Low Effort (Low-Hanging Fruit)
+           * Bottom-Right: Low Impact / High Effort (Deprioritize)
+         - Explicitly highlight the top 3 standout 80/20 quick wins to execute first to unlock immediate conversion and GTM lift.
+
+  # ---
+  # Name: ID177 - Return Mechanics, Lifecycle & Retention Loops Audit
+  # Tags: Retention, Lifecycle, Re-Engagement, Habit Loops, Churn Prevention, Continuity, Notifications, Growth, Prioritization
+  # Use cases: Improving Day-1/Day-7/Day-30 retention, designing value-driven return triggers, session continuity, dormant-user reactivation & churn deflection
+  # Description: Acts as a Principal Retention & Lifecycle Product Architect to design durable return loops, session continuity, smart re-engagement cadences, and churn-prevention mechanics across 3 lenses (50% core return loops & session continuity, 30% lifecycle messaging & smart re-engagement, 20% dormancy recovery & compounding user value), ending with .cursorrules and an ASCII 2x2 prioritization matrix.
+  - triggers:
+      - ":gsysretain"
+      - ":gsyslifecycle"
+    replace: |
+      Act as a Principal Retention & Lifecycle Product Architect. Review this codebase, its session state, saved history/progress, notification/reminder hooks, and multi-session user journey.
+
+      Brainstorm a high-leverage set of return-mechanic, lifecycle, and retention improvements anchored in the 80/20 Pareto principle. The goal is to turn one-time visitors into loyal long-term users by building authentic reasons to return—compounding personal value, effortless session continuity, and respectful, high-signal re-engagement loops instead of spammy "we miss you" pings.
+
+      Core Lens Distribution:
+      - Primary focus (~50%): Core Return Loops, Habit Triggers & Session Continuity (Designing natural internal/external return hooks—scheduled reviews, evolving summaries, open loops/next-step queues, "pick up right where you left off" instant resume, recent-items/pinned context, and compounding value that gets richer the longer the user uses the product).
+      - Secondary focus (~30%): Lifecycle Stages & Value-First Re-Engagement (Tailoring in-app experience across Day 0, Week 1, Month 1, and Power-User stages; smart, user-controlled reminder schedules/digests anchored to real utility; local/push notifications that deliver standalone value and deep-link directly to the relevant task; and strict frequency caps to prevent notification fatigue).
+      - Tertiary focus (~20%): Dormancy Reactivation, Churn Signals & Graceful Comebacks (Welcoming returning dormant users with a quick "Welcome back — here's where things stand" recap instead of overwhelming overdue red badges, lightweight pause/vacation modes, export/backup peace of mind, and detecting early drop-off milestones to intervene with helpful guidance).
+
+      Include both immediate high-impact quick wins (e.g., adding instant "Continue where you left off" state restoration, eliminating guilt-inducing overdue badge piles for returning users) and bold, strategic leaps (e.g., building personalized weekly value-recap digests, compounding personal history/insights dashboards, and lifecycle-aware reminder engines).
+
+      Requirements:
+      1. Output the entire brainstorm directly into a `retention-lifecycle-ideas-backlog.md` file using clean Markdown.
+      2. Group ideas by overarching theme.
+      3. Assign each idea a unique ID prefixed by its theme (e.g., `RET-01` for Return Loops/Continuity, `LIFE-01` for Lifecycle/Smart Triggers, `CHURN-01` for Reactivation/Churn Prevention).
+      4. Format each idea concisely:
+         - **[ID] Title**
+         - **In Simple Terms:** A one-sentence, plain-English explanation of why this makes users naturally want to come back.
+         - **Problem / Opportunity:** What post-Day-1 drop-off, lost session context, noisy notification pattern, or lack of compounding value does this address?
+         - **Proposed Solution:** Concrete continuity state, lifecycle hook, recap/digest feature, or smart reminder mechanism grounded in the codebase.
+         - **Expected Impact:** Improved D1/D7/D30 retention, higher weekly active usage, or reduced dormant-user churn.
+         - **Actionable AI Prompt:** A 1-sentence prompt I can paste directly into Cursor, Copilot, or Claude to implement this retention or lifecycle feature.
+         - **Impact / Effort:** (e.g., High Impact / Low Effort).
+      5. Add a `.cursorrules` / AI Agent System Instructions section: Write 3-5 strict project rules tailored to this codebase to guide future AI lifecycle code (e.g., mandating deep-link targets on every notification/reminder, enforcing frequency caps and quiet hours on all re-engagement triggers, preserving last-active workspace context cleanly across restarts, and forbidding guilt-tripping copy or punitive overdue counters for returning users).
+      6. Conclude `retention-lifecycle-ideas-backlog.md` with a "Pareto 80/20 Prioritization Matrix":
+         - Render a visual ASCII 2x2 quadrant graph inside a code block (`HIGH IMPACT` on the vertical Y-axis vs. `LOW EFFORT (Quick Wins)` to `HIGH EFFORT (Strategic Bets)` on the horizontal X-axis).
+         - Plot every generated idea ID into its corresponding quadrant:
+           * Top-Left: High Impact / Low Effort (80/20 Quick Wins)
+           * Top-Right: High Impact / High Effort (Strategic Bets)
+           * Bottom-Left: Low Impact / Low Effort (Low-Hanging Fruit)
+           * Bottom-Right: Low Impact / High Effort (Deprioritize)
+         - Explicitly highlight the top 3 standout 80/20 quick wins to execute first to strengthen repeat engagement and retention.
+
+  # ---
+  # Name: ID178 - User Feedback, Ratings & Review Engine Audit
+  # Tags: User Feedback, App Store Reviews, Ratings, NPS, CSAT, Feature Requests, Voice of Customer, Prioritization
+  # Use cases: Designing happy-moment App Store/Play review prompts, in-app feedback & feature-request loops, sentiment routing, closing the user feedback loop
+  # Description: Acts as a Principal Voice-of-Customer (VoC) & Ratings Growth Architect to design high-signal feedback capture, compliant happy-moment review engines, and closed-loop trust workflows across 3 lenses (50% happy-moment review & rating engine, 30% contextual in-app feedback & feature voting, 20% closed-loop trust & triage automation), ending with .cursorrules and an ASCII 2x2 prioritization matrix.
+  - triggers:
+      - ":gsysfeedback"
+      - ":gsysreviews"
+    replace: |
+      Act as a Principal Voice-of-Customer (VoC) Systems Architect and App Ratings Growth Specialist. Review this codebase, its milestone completion events, support/feedback entry points, and review prompt integrations (e.g., `SKStoreReviewController` / `requestReview`, Play In-App Review, G2/Capterra/web feedback widgets).
+
+      Brainstorm a high-leverage set of user feedback, ratings, and review-engine improvements anchored in the 80/20 Pareto principle. The goal is to capture rich, actionable product intelligence with minimal user friction and earn genuine 5-star public reviews—strictly respecting platform policies (never gating or manipulating native review dialogs) and timing every ask to moments of proven user delight.
+
+      Core Lens Distribution:
+      - Primary focus (~50%): Happy-Moment Rating & Review Engine (Identifying true "peak satisfaction" trigger milestones—e.g., Nth completed core task, successful export/save, milestone achieved—never interrupting mid-task or after an error; enforcing smart cooldowns, version-aware prompt caps, minimum tenure/session thresholds, and policy-compliant native review invocation).
+      - Secondary focus (~30%): Frictionless Contextual Feedback & Feature Discovery (1-tap contextual micro-pulses at key surfaces, frictionless in-app feedback/idea sheet with optional screenshot/context attachment, structured bug vs. idea vs. praise categorization, and lightweight NPS/CSAT checks that respect user time).
+      - Tertiary focus (~20%): Closed-Loop Trust & Automated Triage (Routing feedback with anonymized environment/version metadata into actionable queues, "What's New / You Asked, We Shipped" changelog highlights that prove feedback matters, instant acknowledgment receipts, and deflecting solvable issues directly to self-serve answers).
+
+      Include both immediate high-impact quick wins (e.g., gating review prompts behind proven happy-path milestones + 90-day cooldowns, adding a 1-tap contextual "Send Feedback" entry in settings/help with auto-attached app version) and bold, strategic leaps (e.g., building a smart milestone-driven review orchestrator, in-app "You Asked, We Built" release notes, and structured feature-request voting).
+
+      Requirements:
+      1. Output the entire brainstorm directly into a `feedback-reviews-ideas-backlog.md` file using clean Markdown.
+      2. Group ideas by overarching theme.
+      3. Assign each idea a unique ID prefixed by its theme (e.g., `REV-01` for Ratings/Review Timing, `VOC-01` for Contextual Feedback/Micro-Pulses, `TRIAGE-01` for Triage & Closed-Loop Trust).
+      4. Format each idea concisely:
+         - **[ID] Title**
+         - **In Simple Terms:** A one-sentence, plain-English explanation of how this earns better reviews or sharper product feedback.
+         - **Problem / Opportunity:** What poorly timed review prompt, silent user frustration, missing feedback channel, or policy violation risk does this address?
+         - **Proposed Solution:** Concrete trigger eligibility engine, feedback UI/component, metadata payload, or closed-loop changelog pattern grounded in the codebase.
+         - **Expected Impact:** Higher average store rating, greater review velocity, richer user insights, or fewer 1-star support-ticket reviews.
+         - **Actionable AI Prompt:** A 1-sentence prompt I can paste directly into Cursor, Copilot, or Claude to implement this feedback or review-engine improvement.
+         - **Impact / Effort:** (e.g., High Impact / Low Effort).
+      5. Add a `.cursorrules` / AI Agent System Instructions section: Write 3-5 strict project rules tailored to this codebase to guide future AI feedback/review code (e.g., forbidding review prompts on app launch or immediately after errors, enforcing persistent cooldown timestamps and version caps on all prompts, strictly complying with Apple/Google native review guidelines without incentivized or coerced ratings, and never leaking PII in auto-attached diagnostic payloads).
+      6. Conclude `feedback-reviews-ideas-backlog.md` with a "Pareto 80/20 Prioritization Matrix":
+         - Render a visual ASCII 2x2 quadrant graph inside a code block (`HIGH IMPACT` on the vertical Y-axis vs. `LOW EFFORT (Quick Wins)` to `HIGH EFFORT (Strategic Bets)` on the horizontal X-axis).
+         - Plot every generated idea ID into its corresponding quadrant:
+           * Top-Left: High Impact / Low Effort (80/20 Quick Wins)
+           * Top-Right: High Impact / High Effort (Strategic Bets)
+           * Bottom-Left: Low Impact / Low Effort (Low-Hanging Fruit)
+           * Bottom-Right: Low Impact / High Effort (Deprioritize)
+         - Explicitly highlight the top 3 standout 80/20 quick wins to execute first to elevate ratings and user insight quality.
+
+  # ---
+  # Name: ID179 - High-Net-Worth, Exclusive & VIP Audience Experience Audit
+  # Tags: Luxury UX, VIP Experience, Quiet Luxury, Exclusivity, Concierge, Craftsmanship, Premium Positioning, High-Value Users, Prioritization
+  # Use cases: Elevating apps for affluent/executive/VIP audiences, quiet-luxury UI & tone refinement, concierge & privacy-first prestige workflows, bespoke premium tier design
+  # Description: Acts as a Principal Luxury Digital Product Director and VIP Experience Strategist to audit visual restraint, discreet exclusivity, concierge-grade speed/convenience, and privacy-first prestige across 3 lenses (50% quiet-luxury craftsmanship & tone, 30% concierge-level zero-friction & bespoke service, 20% discreet privacy, exclusivity & status cues), ending with .cursorrules and an ASCII 2x2 prioritization matrix.
+  - triggers:
+      - ":gsysvip"
+      - ":gsysluxury"
+    replace: |
+      Act as a Principal Luxury Digital Product Director and VIP Experience Strategist (informed by Swiss horology, boutique hospitality, private banking, and Apple/Rimowa-tier quiet-luxury product craft). Review this codebase, its visual presentation, copy tone, onboarding, performance, privacy posture, and premium touchpoints.
+
+      Brainstorm a high-leverage set of VIP, exclusive, and affluent-audience-oriented improvements anchored in the 80/20 Pareto principle. The goal is to strip away mass-market clutter, loud growth-hack gimmicks, and cheap "gold-gradient" clichés—replacing them with understated quiet luxury, obsessive editorial craftsmanship, instant concierge-grade convenience, and absolute discretion.
+
+      Core Lens Distribution:
+      - Primary focus (~50%): Quiet-Luxury Craftsmanship, Restraint & Editorial Tone (Generous negative space, refined typography and cadence, muted high-craft palettes and subtle material depth, eliminating mass-market discount banners/popups/gamified noise, and elevating copy from transactional SaaS-speak to poised, assured hospitality language).
+      - Secondary focus (~30%): Concierge-Grade Zero-Friction & Bespoke Utility (Respecting high-value users' scarcest resource—time: instant load/zero-jank execution, anticipatory defaults, effortless 1-tap workflows, private white-glove onboarding/import, executive-ready exports/briefings, and direct high-touch concierge/priority support channels).
+      - Tertiary focus (~20%): Discretion, Privacy Sovereignty & Subtle Exclusivity (Local-first/private modes, discreet "privacy blur / quick-hide" toggles for public spaces, bespoke member credentials/custom app icons/editions, invitation or founding-member touches, and quiet status craftsmanship that feels earned rather than loud).
+
+      Include both immediate high-impact quick wins (e.g., removing loud promotional clutter and rewriting robotic microcopy into poised hospitality copy, adding a discreet privacy-shield toggle or bespoke alternate app icon) and bold, strategic leaps (e.g., designing a white-glove bespoke onboarding/concierge flow, executive-grade PDF/artifact export templates, and refined custom dark/editorial material themes).
+
+      Requirements:
+      1. Output the entire brainstorm directly into a `vip-exclusive-ideas-backlog.md` file using clean Markdown.
+      2. Group ideas by overarching theme.
+      3. Assign each idea a unique ID prefixed by its theme (e.g., `LUX-01` for Quiet-Luxury Craft/Tone, `CONC-01` for Concierge Speed/Bespoke Utility, `VIP-01` for Discretion/Exclusivity/Status).
+      4. Format each idea concisely:
+         - **[ID] Title**
+         - **In Simple Terms:** A one-sentence, plain-English explanation of why this elevates the experience for discerning, time-poor, high-expectation users.
+         - **Problem / Opportunity:** What mass-market clutter, cheap UI cue, friction point, or missed hospitality opportunity undermines a premium feel?
+         - **Proposed Solution:** Concrete visual/editorial refinement, bespoke workflow, privacy/discretion feature, or concierge touchpoint grounded in the codebase.
+         - **Expected Impact:** Stronger premium brand perception, higher willingness-to-pay, deeper trust, and word-of-mouth prestige among VIP users.
+         - **Actionable AI Prompt:** A 1-sentence prompt I can paste directly into Cursor, Copilot, or Claude to implement this quiet-luxury or VIP experience upgrade.
+         - **Impact / Effort:** (e.g., High Impact / Low Effort).
+      5. Add a `.cursorrules` / AI Agent System Instructions section: Write 3-5 strict project rules tailored to this codebase to protect a luxury/VIP standard (e.g., forbidding tacky countdown banners, aggressive upsell modals, or exclamation-mark-heavy growth copy; mandating generous breathing room and zero layout shift; prioritizing user privacy/discretion by default; and enforcing calm, concise hospitality tone across all UI strings).
+      6. Conclude `vip-exclusive-ideas-backlog.md` with a "Pareto 80/20 Prioritization Matrix":
+         - Render a visual ASCII 2x2 quadrant graph inside a code block (`HIGH IMPACT` on the vertical Y-axis vs. `LOW EFFORT (Quick Wins)` to `HIGH EFFORT (Strategic Bets)` on the horizontal X-axis).
+         - Plot every generated idea ID into its corresponding quadrant:
+           * Top-Left: High Impact / Low Effort (80/20 Quick Wins)
+           * Top-Right: High Impact / High Effort (Strategic Bets)
+           * Bottom-Left: Low Impact / Low Effort (Low-Hanging Fruit)
+           * Bottom-Right: Low Impact / High Effort (Deprioritize)
+         - Explicitly highlight the top 3 standout 80/20 quick wins to execute first to immediately elevate brand prestige and craftsmanship.
+
+  # ---
+  # Name: ID180 - Organic Shareability, Viral Loops & Referral Mechanics Audit
+  # Tags: Viral Loops, Organic Growth, Referrals, Share Cards, Open Graph, Deep Linking, Social Proof, Growth Engineering, Prioritization
+  # Use cases: Designing screenshot-worthy share artifacts, dynamic OG/social preview cards, double-sided referral loops, native share sheet & deep-link invite optimization
+  # Description: Acts as a Principal Viral Growth & Organic Distribution Architect to engineer naturally shareable artifacts, rich social link previews, and frictionless referral loops across 3 lenses (50% share-worthy artifacts & social proof, 30% referral mechanics & deep-linked invite onboarding, 20% share-sheet ergonomics & attribution), ending with .cursorrules and an ASCII 2x2 prioritization matrix.
+  - triggers:
+      - ":gsysshare"
+      - ":gsysreferral"
+    replace: |
+      Act as a Principal Viral Growth & Organic Distribution Architect. Review this codebase, its user-generated outputs, summaries, exports, sharing flows, deep links, and invite/referral touchpoints.
+
+      Brainstorm a high-leverage set of organic shareability, viral-loop, and referral improvements anchored in the 80/20 Pareto principle. The goal is to turn the product's natural outputs into irresistible, self-distributing artifacts that users genuinely *want* to share—and ensure every recipient lands on a delightful, zero-friction experience that converts organically.
+
+      Core Lens Distribution:
+      - Primary focus (~50%): Naturally Shareable Artifacts & Rich Social Previews (Designing gorgeous, screenshot-ready/exportable cards [aspect-ratio aware for Stories, X, LinkedIn, iMessage] generated from real user milestones/results, tasteful minimal branding/watermarking, dynamic Open Graph [`og:image`, `og:title`, `og:description`] & Twitter/iMessage rich link previews, and public read-only view links that showcase the product in action).
+      - Secondary focus (~30%): Referral Mechanics & Recipient Onboarding (Double-sided "give & get" referral rewards aligned with core product value, frictionless invite links/QR codes, personalized landing experiences for invited recipients ["Invited by Alex — your gift is ready"], and collaborative/multiplayer workflows where inviting a second person directly improves utility).
+      - Tertiary focus (~20%): Share-Sheet Ergonomics, Timing & Attribution (Native OS Share Sheet integration [`navigator.share` / Capacitor Share / UIActivityViewController] with pre-filled editable copy and clean image/URL payloads, surfacing share CTAs right at pride/completion moments, privacy-safe attribution tracking, and anti-abuse referral guardrails).
+
+      Include both immediate high-impact quick wins (e.g., upgrading plain text shares to native share sheets with crisp dynamic OG previews, placing a subtle "Share Card" button at peak milestone moments) and bold, strategic leaps (e.g., building a canvas/SVG-to-PNG shareable summary card generator, public interactive read-only artifact links, and a deep-linked double-sided referral engine).
+
+      Requirements:
+      1. Output the entire brainstorm directly into a `share-referral-ideas-backlog.md` file using clean Markdown.
+      2. Group ideas by overarching theme.
+      3. Assign each idea a unique ID prefixed by its theme (e.g., `SHARE-01` for Shareable Artifacts/OG Cards, `VIRAL-01` for Referral/Collaborative Loops, `DIST-01` for Share-Sheet UX/Deep Links/Attribution).
+      4. Format each idea concisely:
+         - **[ID] Title**
+         - **In Simple Terms:** A one-sentence, plain-English explanation of how this helps users spread the product organically.
+         - **Problem / Opportunity:** What ugly link preview, high-friction share flow, dead-end invite link, or missed viral moment does this address?
+         - **Proposed Solution:** Concrete share-card generator, dynamic OG/deep-link setup, referral incentive flow, or native share integration grounded in the codebase.
+         - **Expected Impact:** Higher organic K-factor/share rate, increased referral conversions, and lower customer acquisition cost (CAC).
+         - **Actionable AI Prompt:** A 1-sentence prompt I can paste directly into Cursor, Copilot, or Claude to implement this sharing or referral feature.
+         - **Impact / Effort:** (e.g., High Impact / Low Effort).
+      5. Add a `.cursorrules` / AI Agent System Instructions section: Write 3-5 strict project rules tailored to this codebase to guide future AI sharing/referral code (e.g., guaranteeing every shareable route renders valid Open Graph meta tags and preview imagery, never forcing social sharing to unlock core functionality, ensuring shared artifacts strip private/sensitive user fields by default, and handling deferred/custom deep links gracefully on first install).
+      6. Conclude `share-referral-ideas-backlog.md` with a "Pareto 80/20 Prioritization Matrix":
+         - Render a visual ASCII 2x2 quadrant graph inside a code block (`HIGH IMPACT` on the vertical Y-axis vs. `LOW EFFORT (Quick Wins)` to `HIGH EFFORT (Strategic Bets)` on the horizontal X-axis).
+         - Plot every generated idea ID into its corresponding quadrant:
+           * Top-Left: High Impact / Low Effort (80/20 Quick Wins)
+           * Top-Right: High Impact / High Effort (Strategic Bets)
+           * Bottom-Left: Low Impact / Low Effort (Low-Hanging Fruit)
+           * Bottom-Right: Low Impact / High Effort (Deprioritize)
+         - Explicitly highlight the top 3 standout 80/20 quick wins to execute first to spark organic word-of-mouth growth.
+
+  # ---
+  # Name: ID181 - Settings, Preferences & Configuration Architecture Audit
+  # Tags: Settings UX, Preferences, Configuration, Progressive Disclosure, Defaults, Import Export, Data Portability, Prioritization
+  # Use cases: Designing clean settings hierarchies, removing configuration clutter, adding live previews & safe resets, preferences sync & data export
+  # Description: Acts as a Principal Product & Settings UX Architect to audit preferences information architecture, progressive disclosure, live-preview ergonomics, and configuration safety/portability across 3 lenses (50% settings IA & progressive disclosure, 30% ergonomics, live preview & safe defaults, 20% portability, persistence & danger-zone isolation), ending with .cursorrules and an ASCII 2x2 prioritization matrix.
+  - triggers:
+      - ":gsyssettings"
+    replace: |
+      Act as a Principal Product Systems & Settings UX Architect. Review this codebase, its settings/preferences screens, configuration schemas, toggles, defaults, and account/data management controls.
+
+      Brainstorm a high-leverage set of settings and preferences improvements anchored in the 80/20 Pareto principle. The goal is to transform messy "dumping ground" settings menus into an effortless, self-explanatory control center—surfacing the 20% of preferences users actually adjust, hiding niche options cleanly, showing immediate effect, and protecting destructive actions.
+
+      Core Lens Distribution:
+      - Primary focus (~50%): Settings Information Architecture & Progressive Disclosure (Grouping preferences by user mental model rather than backend module, pruning dead/redundant toggles nobody needs, separating Everyday Essentials from an "Advanced" disclosure section, adding instant search/filter when settings grow beyond ~15 items, and surfacing contextual quick-settings right where features are used).
+      - Secondary focus (~30%): Control Ergonomics, Clarity & Immediate Feedback (Plain-English labels + 1-line consequence descriptions instead of cryptic jargon, immediate live preview/auto-save without hunting for a "Save" button [or explicit unsaved-change bars when batching is required], clear visual defaults, and 1-click "Reset Section to Defaults").
+      - Tertiary focus (~20%): Persistence, Portability & Danger-Zone Safety (Typed centralized settings store with schema validation and instant reactivity, seamless export/import/backup of user preferences and data, cross-device/local sync clarity, clear app version/diagnostics info for support, and strictly isolated Danger Zones [Clear Cache vs. Reset Data vs. Delete Account] with unmistakable consequences).
+
+      Include both immediate high-impact quick wins (e.g., replacing vague toggle labels with clear outcome descriptions, auto-saving preference toggles with subtle confirmation, isolating destructive actions into a Danger Zone) and bold, strategic leaps (e.g., unifying scattered config keys into a typed reactive preferences store with search, live previews, and JSON backup/restore).
+
+      Requirements:
+      1. Output the entire brainstorm directly into a `settings-ideas-backlog.md` file using clean Markdown.
+      2. Group ideas by overarching theme.
+      3. Assign each idea a unique ID prefixed by its theme (e.g., `SETIA-01` for Settings IA/Disclosure, `PREF-01` for Control Ergonomics/Clarity, `CONF-01` for Store/Portability/Danger Zone).
+      4. Format each idea concisely:
+         - **[ID] Title**
+         - **In Simple Terms:** A one-sentence, plain-English explanation of how this makes settings easier to find, understand, or trust.
+         - **Problem / Opportunity:** What cluttered menu, cryptic toggle, missing reset/export control, or fragmented config storage does this address?
+         - **Proposed Solution:** Concrete settings IA grouping, component/control upgrade, typed preferences store, or safety pattern grounded in the codebase.
+         - **Expected Impact:** Fewer user misconfigurations, reduced support questions, faster preference discovery, and stronger user control.
+         - **Actionable AI Prompt:** A 1-sentence prompt I can paste directly into Cursor, Copilot, or Claude to implement this settings improvement.
+         - **Impact / Effort:** (e.g., High Impact / Low Effort).
+      5. Add a `.cursorrules` / AI Agent System Instructions section: Write 3-5 strict project rules tailored to this codebase to guide future AI settings code (e.g., routing all preferences through one typed schema with explicit defaults, forbidding boolean toggles whose label contains double negatives, requiring plain-English helper text for any non-obvious option, and isolating irreversible reset/delete actions behind explicit confirmation in a dedicated Danger Zone).
+      6. Conclude `settings-ideas-backlog.md` with a "Pareto 80/20 Prioritization Matrix":
+         - Render a visual ASCII 2x2 quadrant graph inside a code block (`HIGH IMPACT` on the vertical Y-axis vs. `LOW EFFORT (Quick Wins)` to `HIGH EFFORT (Strategic Bets)` on the horizontal X-axis).
+         - Plot every generated idea ID into its corresponding quadrant:
+           * Top-Left: High Impact / Low Effort (80/20 Quick Wins)
+           * Top-Right: High Impact / High Effort (Strategic Bets)
+           * Bottom-Left: Low Impact / Low Effort (Low-Hanging Fruit)
+           * Bottom-Right: Low Impact / High Effort (Deprioritize)
+         - Explicitly highlight the top 3 standout 80/20 quick wins to execute first to turn Settings into a model of clarity.
+
+  # ---
+  # Name: ID182 - Personalization, Customization & Adaptive Experience Audit
+  # Tags: Personalization, Customization, Adaptive UI, Themes, Workspace Presets, Smart Defaults, User Identity, Prioritization
+  # Use cases: Adding user theming & layout customization, adaptive smart defaults, saved views & workspace presets, tailoring experiences to user personas
+  # Description: Acts as a Principal Adaptive UX & Personalization Architect to design meaningful customization, behavioral adaptation, and personal ownership across 3 lenses (50% high-leverage customization & workspace ownership, 30% implicit adaptive intelligence & smart defaults, 20% identity expression & anti-overload guardrails), ending with .cursorrules and an ASCII 2x2 prioritization matrix.
+  - triggers:
+      - ":gsyspersonalize"
+      - ":gsyscustomize"
+    replace: |
+      Act as a Principal Adaptive UX & Personalization Architect. Review this codebase, its theming/layout system, user profiles/preferences, views/filters, and usage state.
+
+      Brainstorm a high-leverage set of personalization and customization improvements anchored in the 80/20 Pareto principle. The goal is to make the product feel unmistakably "built just for me"—balancing explicit user customization (choosing how it looks and works) with quiet, respectful implicit adaptation (learning habits and remembering context) without overwhelming users with endless configuration knobs.
+
+      Core Lens Distribution:
+      - Primary focus (~50%): High-Leverage Customization & Workspace Ownership (Curated themes/accent palettes/typography density [Compact/Comfortable/Spacious], pinned shortcuts/favorites, customizable dashboard/home modules, saved filters/views/presets, and tailored keyboard shortcuts or quick-action slots).
+      - Secondary focus (~30%): Implicit Adaptation & Smart Context Memory (Remembering last-used views/sort orders/tool choices, surfacing frequently used items/actions first, time-of-day or workflow-mode adaptation, and lightweight goal/role-based starter templates selected once during setup that reshape the workspace around the user's actual job).
+      - Tertiary focus (~20%): Identity Expression & Anti-Overload Guardrails (Custom app icons, personal avatars/covers/workspace names, shareable preset templates, and strict guardrails preventing broken contrast or unreadable layouts when users customize appearance).
+
+      Include both immediate high-impact quick wins (e.g., remembering per-view sort/filter/density preferences across sessions, adding 3 curated accent/density presets) and bold, strategic leaps (e.g., building saved custom workspace presets/views, role-based adaptive home layouts, and frequency-ranked quick-action surfacing).
+
+      Requirements:
+      1. Output the entire brainstorm directly into a `personalization-ideas-backlog.md` file using clean Markdown.
+      2. Group ideas by overarching theme.
+      3. Assign each idea a unique ID prefixed by its theme (e.g., `CUST-01` for Explicit Customization/Layouts, `ADAPT-01` for Implicit Adaptation/Smart Memory, `IDENT-01` for Identity/Themes/Presets).
+      4. Format each idea concisely:
+         - **[ID] Title**
+         - **In Simple Terms:** A one-sentence, plain-English explanation of how this lets users shape the product around their own habits and taste.
+         - **Problem / Opportunity:** What rigid one-size-fits-all layout, forgotten user choice, or missed ownership opportunity does this address?
+         - **Proposed Solution:** Concrete theme/token preset, adaptive state persistence, saved-view schema, or customizable UI slot grounded in the codebase.
+         - **Expected Impact:** Stronger emotional ownership, faster repeat workflows, higher retention, and broader appeal across novice and power users.
+         - **Actionable AI Prompt:** A 1-sentence prompt I can paste directly into Cursor, Copilot, or Claude to implement this personalization or customization feature.
+         - **Impact / Effort:** (e.g., High Impact / Low Effort).
+      5. Add a `.cursorrules` / AI Agent System Instructions section: Write 3-5 strict project rules tailored to this codebase to guide future AI personalization code (e.g., driving all theme/density customizations strictly through semantic design tokens so contrast/WCAG guarantees never break, always shipping curated presets rather than raw arbitrary color pickers alone, persisting view preferences cleanly without blocking initial render, and keeping implicit adaptations transparent and easily overridable).
+      6. Conclude `personalization-ideas-backlog.md` with a "Pareto 80/20 Prioritization Matrix":
+         - Render a visual ASCII 2x2 quadrant graph inside a code block (`HIGH IMPACT` on the vertical Y-axis vs. `LOW EFFORT (Quick Wins)` to `HIGH EFFORT (Strategic Bets)` on the horizontal X-axis).
+         - Plot every generated idea ID into its corresponding quadrant:
+           * Top-Left: High Impact / Low Effort (80/20 Quick Wins)
+           * Top-Right: High Impact / High Effort (Strategic Bets)
+           * Bottom-Left: Low Impact / Low Effort (Low-Hanging Fruit)
+           * Bottom-Right: Low Impact / High Effort (Deprioritize)
+         - Explicitly highlight the top 3 standout 80/20 quick wins to execute first to create immediate personal ownership.
+
+  # ---
+  # Name: ID183 - UI Sound Design, Sonic Branding & Acoustic Ergonomics Audit
+  # Tags: Sound Design, UI Audio, Earcons, Sonic Branding, Web Audio API, CoreAudio, Haptics Pairing, Acoustic UX, Prioritization
+  # Use cases: Adding tactile UI micro-sounds, building a cohesive sonic palette, zero-latency audio feedback, mute/silent-mode & haptic-audio pairing
+  # Description: Acts as a Principal Interactive Sound Designer and Audio UX Engineer to design cohesive tactile earcons, zero-latency audio playback, sonic hierarchy, and acoustic ergonomics across 3 lenses (50% tactile sonic palette & interaction mapping, 30% zero-latency audio engine & haptic pairing, 20% acoustic ergonomics, fatigue prevention & mute respect), ending with .cursorrules and an ASCII 2x2 prioritization matrix.
+  - triggers:
+      - ":gsyssound"
+      - ":gsysaudio"
+    replace: |
+      Act as a Principal Interactive Sound Designer and Audio UX Engineer (inspired by Nintendo, Teenage Engineering, Apple macOS/iOS/visionOS, and Duolingo's tactile audio craft). Review this codebase, its interaction events, audio playback layers (Web Audio API, HTMLAudio, AVAudioEngine/CoreAudio, Capacitor plugins), haptics, and sound settings.
+
+      Brainstorm a high-leverage set of UI sound design, sonic branding, and acoustic ergonomics improvements anchored in the 80/20 Pareto principle. The goal is to give the product a subtle, tactile, unmistakably cohesive sonic personality—where every sound communicates state instantaneously, feels physically crafted, and never annoys or fatigues the user.
+
+      Core Lens Distribution:
+      - Primary focus (~50%): Cohesive Sonic Palette & Semantic Interaction Mapping (Designing a unified harmonic family of micro-earcons—soft tactile clicks/toggles, satisfying task-completion chimes, gentle pull-to-refresh ticks, distinct non-jarring warning/error cues, and signature brand startup/milestone motifs—mapped deliberately to only high-value moments rather than every tap).
+      - Secondary focus (~30%): Zero-Latency Audio Engine & Haptic Synchronization (Preloading/decoding short audio buffers in Web Audio API / native low-latency sound pools or synthesizing crisp procedural micro-sounds to eliminate playback lag, synchronizing transient audio cues within milliseconds of CoreHaptics/tactile feedback, and applying subtle pitch/velocity micro-variation [e.g., ascending pitch on consecutive completions] to prevent robotic repetition).
+      - Tertiary focus (~20%): Acoustic Ergonomics, Respect & Accessibility (Strict respect for OS silent/ringer switches, user background music [ambient audio session ducking/mixing—never pausing Spotify/Podcasts], clear granular Sound Effects volume/mute toggle in Settings, frequency-balanced mixing that sounds clean on tiny phone speakers and headphones alike, and ensuring no information is conveyed by sound alone).
+
+      Include both immediate high-impact quick wins (e.g., building a centralized preloaded `SoundEngine` service with mute toggle + ambient audio mixing, adding 3–5 subtle harmonic earcons for core actions/completions) and bold, strategic leaps (e.g., procedural Web Audio/DSP micro-sound synthesis with combo pitch scaling, audio-coupled CoreHaptics pairing, and optional ambient focus soundscapes).
+
+      Requirements:
+      1. Output the entire brainstorm directly into a `sound-ideas-backlog.md` file using clean Markdown.
+      2. Group ideas by overarching theme.
+      3. Assign each idea a unique ID prefixed by its theme (e.g., `SND-01` for Sonic Palette/Earcons, `AUDIO-01` for Audio Engine/Latency/Haptics, `ERGO-01` for Acoustic Ergonomics/Respect).
+      4. Format each idea concisely:
+         - **[ID] Title**
+         - **In Simple Terms:** A one-sentence, plain-English explanation of how this sound detail makes the product feel more alive and tactile.
+         - **Problem / Opportunity:** What silent flat interaction, audio playback lag, jarring stock beep, or music-interrupting bug does this address?
+         - **Proposed Solution:** Concrete sound palette design, Web Audio/native audio engine pattern, haptic sync, or settings/session configuration grounded in the codebase.
+         - **Expected Impact:** Elevated tactile satisfaction, clearer non-visual confirmation, stronger brand memorability, and zero audio annoyance.
+         - **Actionable AI Prompt:** A 1-sentence prompt I can paste directly into Cursor, Copilot, or Claude to implement this audio engine or sound UX improvement.
+         - **Impact / Effort:** (e.g., High Impact / Low Effort).
+      5. Add a `.cursorrules` / AI Agent System Instructions section: Write 3-5 strict project rules tailored to this codebase to guide future AI audio code (e.g., routing every UI sound through one centralized `SoundEngine` honoring user mute and OS silent-mode preferences, configuring native audio sessions as `.ambient` so UI earcons never pause background music, forbidding un-preloaded network audio files on button taps, and requiring visual/haptic parity so audio is never the sole indicator of state).
+      6. Conclude `sound-ideas-backlog.md` with a "Pareto 80/20 Prioritization Matrix":
+         - Render a visual ASCII 2x2 quadrant graph inside a code block (`HIGH IMPACT` on the vertical Y-axis vs. `LOW EFFORT (Quick Wins)` to `HIGH EFFORT (Strategic Bets)` on the horizontal X-axis).
+         - Plot every generated idea ID into its corresponding quadrant:
+           * Top-Left: High Impact / Low Effort (80/20 Quick Wins)
+           * Top-Right: High Impact / High Effort (Strategic Bets)
+           * Bottom-Left: Low Impact / Low Effort (Low-Hanging Fruit)
+           * Bottom-Right: Low Impact / High Effort (Deprioritize)
+         - Explicitly highlight the top 3 standout 80/20 quick wins to execute first to bring tactile sonic craft to the app.
+
+  # ---
+  # Name: ID184 - Micro-Polish, Craftsmanship & Intricate Detailing Audit
+  # Tags: UI Polish, Craftsmanship, Micro-Details, Optical Alignment, Typography, Edge States, Dark Mode, Apple-Tier Finish, Prioritization
+  # Use cases: Pre-launch UI finishing pass, auditing subtle micro-states & edge cases, elevating apps from "good" to obsessed-over craft
+  # Description: Acts as an Obsessive Principal Craft Designer ("100 Little Details" Specialist) to audit pixel-level alignment, micro-states, typography polish, scroll/overflow finesse, and dark/light parity across 3 lenses (50% interactive micro-states & edge-case resilience, 30% optical typography, alignment & material finish, 20% scroll, loading, transition & platform finesse), ending with .cursorrules and an ASCII 2x2 prioritization matrix.
+  - triggers:
+      - ":gsyspolish"
+      - ":gsysdetail"
+    replace: |
+      Act as an Obsessive Principal Craft & Finishing Designer (the "100 Little Details" specialist behind Apple, Linear, Stripe, and Things-tier product finish). Review this codebase, its components, CSS/tokens, interactive states, typography, icons, and edge cases.
+
+      Brainstorm a high-leverage set of micro-polish and intricate detailing improvements anchored in the 80/20 Pareto principle. The goal is to close the final 10% gap between a "functional app" and a masterwork that users instinctively trust—catching every rough seam, awkward truncation, harsh border, jumpy number, missing hover/pressed state, and unpolished edge case.
+
+      Core Lens Distribution:
+      - Primary focus (~50%): Complete Micro-State & Edge-Case Craft (Every interactive element having crisp default, hover, focus-visible, active/pressed, disabled, loading, and selected states; graceful handling of ultra-long strings, 0/1/999+ counts, missing avatars, slow networks, rapid double-clicks, and zero layout jitter when spinners or badges appear).
+      - Secondary focus (~30%): Optical Alignment, Typography & Surface Finish (`font-variant-numeric: tabular-nums` on live counters/timers/prices so digits never jitter, `text-wrap: balance`/`pretty` on headlines, optical icon alignment inside circles/buttons, consistent icon stroke weights, subtle hairline inner highlights/borders in dark mode instead of flat muddy boxes, and nested border-radius math [`R_outer = R_inner + padding`]).
+      - Tertiary focus (~20%): Scroll, Skeleton, Selection & Context Finesse (Soft edge fade masks on horizontal/vertical scroll containers, shimmer/layout-matched skeletons with zero CLS, crisp custom empty/filtered-zero states, smart cursor hints, sticky header subtle shadow-on-scroll triggers, and flawless dark/light/high-contrast theme parity).
+
+      Include both immediate high-impact quick wins (e.g., applying `tabular-nums` to dynamic numbers, fixing concentric nested border radii, adding pressed/active scale states and scroll-edge fades) and bold, strategic leaps (e.g., building a comprehensive component micro-state matrix across all interactive primitives, upgrading dark-mode surface elevation with crisp specular hairlines).
+
+      Requirements:
+      1. Output the entire brainstorm directly into a `polish-details-ideas-backlog.md` file using clean Markdown.
+      2. Group ideas by overarching theme.
+      3. Assign each idea a unique ID prefixed by its theme (e.g., `STATE-01` for Micro-States/Edge Cases, `CRAFT-01` for Optical/Typography/Surface Finish, `FIN-01` for Scroll/Loading/Theme Finesse).
+      4. Format each idea concisely:
+         - **[ID] Title**
+         - **In Simple Terms:** A one-sentence, plain-English explanation of this subtle finishing touch and how it elevates perceived quality.
+         - **Problem / Opportunity:** What rough seam, jumpy digit, missing state, harsh dark-mode edge, or visual quirk does this fix?
+         - **Proposed Solution:** Concrete CSS/token rule, component state refinement, or layout-math adjustment grounded in the codebase.
+         - **Expected Impact:** Noticeably higher perceived craft, smoother visual flow, and zero "unfinished prototype" giveaways.
+         - **Actionable AI Prompt:** A 1-sentence prompt I can paste directly into Cursor, Copilot, or Claude to apply this polish detail.
+         - **Impact / Effort:** (e.g., High Impact / Low Effort).
+      5. Add a `.cursorrules` / AI Agent System Instructions section: Write 3-5 strict project rules tailored to this codebase to maintain obsessive finish (e.g., mandating `tabular-nums` on all changing numeric displays, enforcing concentric border-radius math on nested cards/pills, requiring every button/input to define hover/focus-visible/active/disabled/loading states, and testing every list/card component with empty, single-item, and ultra-long text strings).
+      6. Conclude `polish-details-ideas-backlog.md` with a "Pareto 80/20 Prioritization Matrix":
+         - Render a visual ASCII 2x2 quadrant graph inside a code block (`HIGH IMPACT` on the vertical Y-axis vs. `LOW EFFORT (Quick Wins)` to `HIGH EFFORT (Strategic Bets)` on the horizontal X-axis).
+         - Plot every generated idea ID into its corresponding quadrant:
+           * Top-Left: High Impact / Low Effort (80/20 Quick Wins)
+           * Top-Right: High Impact / High Effort (Strategic Bets)
+           * Bottom-Left: Low Impact / Low Effort (Low-Hanging Fruit)
+           * Bottom-Right: Low Impact / High Effort (Deprioritize)
+         - Explicitly highlight the top 3 standout 80/20 quick wins to execute first for an instant leap in craftsmanship.
+
+  # ---
+  # Name: ID185 - Easter Eggs, Surprise Delights & Emotional Resonance Audit
+  # Tags: Easter Eggs, Micro-Delight, Emotional Design, Playfulness, Brand Soul, Celebrations, Word of Mouth, Prioritization
+  # Use cases: Adding memorable discoverable Easter eggs, milestone & seasonal celebrations, witty human microcopy, building cult-favorite brand personality
+  # Description: Acts as a Principal Emotional Design & Interactive Delight Director to craft tasteful discoverable Easter eggs, milestone celebrations, and charming brand personality across 3 lenses (50% discoverable Easter eggs & playful interactions, 30% milestone, seasonal & rare-state warmth, 20% brand soul & zero-annoyance restraint), ending with .cursorrules and an ASCII 2x2 prioritization matrix.
+  - triggers:
+      - ":gsysdelight"
+      - ":gsyseaster"
+    replace: |
+      Act as a Principal Emotional Design & Interactive Delight Director (inspired by Don Norman's Emotional Design, Discord, Slack, Raycast, Chrome Dino, and classic Apple Macintosh Easter eggs). Review this codebase, its rare/empty/404/about screens, completion moments, gestures, and brand personality.
+
+      Brainstorm a high-leverage set of Easter eggs, surprise delights, and emotional-resonance touches anchored in the 80/20 Pareto principle. The goal is to infuse the product with unmistakable human soul—creating joyful, screenshot-worthy moments users stumble upon and excitedly tell their friends about, while staying 100% out of the way of serious daily work.
+
+      Core Lens Distribution:
+      - Primary focus (~50%): Discoverable Easter Eggs & Playful Secret Mechanics (Hidden interactions tucked in natural curiosity spots—tapping the version number or logo N times, secret command-palette/search keywords, playful pull-to-refresh overshoot animations, Konami/keyboard shortcuts, interactive About/Credits/404 mini-toys, and unlockable secret themes or alternate app icons).
+      - Secondary focus (~30%): Milestone Celebrations, Temporal Warmth & Human Microcopy (Subtle celebratory flourishes on meaningful user milestones [1st, 10th, 100th achievement, 1-year anniversary], tasteful time-of-day/seasonal/weather-aware greetings or micro-illustrations, and genuinely witty, warm copy in rare states [offline, empty inbox, zero search results, console/developer greeting]).
+      - Tertiary focus (~20%): Restraint, Performance & Opt-Out Ergonomics (Ensuring every delight is lightweight [tiny bundle/zero jank], respects `prefers-reduced-motion`, never blocks or delays core task completion, doesn't repeat annoyingly after the first discovery, and aligns authentically with the product's brand tone).
+
+      Include both immediate high-impact quick wins (e.g., adding a charming developer console message + interactive About/version-tap Easter egg, upgrading dry 404/empty-inbox states with warm personality) and bold, strategic leaps (e.g., crafting an interactive physics/mini-toy on pull-to-refresh or empty states, unlockable secret collector themes triggered by milestone discoveries).
+
+      Requirements:
+      1. Output the entire brainstorm directly into a `delight-easter-eggs-ideas-backlog.md` file using clean Markdown.
+      2. Group ideas by overarching theme.
+      3. Assign each idea a unique ID prefixed by its theme (e.g., `EGG-01` for Discoverable Easter Eggs, `JOY-01` for Milestone/Temporal Celebrations, `SOUL-01` for Brand Personality/Rare States).
+      4. Format each idea concisely:
+         - **[ID] Title**
+         - **In Simple Terms:** A one-sentence, plain-English explanation of this delightful surprise and why users will smile or share it.
+         - **Problem / Opportunity:** What sterile, robotic touchpoint or overlooked curiosity spot can be turned into a memorable brand moment?
+         - **Proposed Solution:** Concrete hidden trigger, interactive micro-animation, milestone celebration, or rare-state copy grounded in the codebase.
+         - **Expected Impact:** Deeper emotional brand affinity, organic screenshot sharing, and cult-favorite word-of-mouth buzz.
+         - **Actionable AI Prompt:** A 1-sentence prompt I can paste directly into Cursor, Copilot, or Claude to implement this Easter egg or delight moment.
+         - **Impact / Effort:** (e.g., High Impact / Low Effort).
+      5. Add a `.cursorrules` / AI Agent System Instructions section: Write 3-5 strict project rules tailored to this codebase to keep delights tasteful and safe (e.g., strictly gating celebratory animations behind `prefers-reduced-motion`, forbidding Easter eggs from interfering with standard keyboard navigation/accessibility or core task latency, lazy-loading any heavy visual/audio delight assets, and never firing repetitive jokes on high-frequency workflows).
+      6. Conclude `delight-easter-eggs-ideas-backlog.md` with a "Pareto 80/20 Prioritization Matrix":
+         - Render a visual ASCII 2x2 quadrant graph inside a code block (`HIGH IMPACT` on the vertical Y-axis vs. `LOW EFFORT (Quick Wins)` to `HIGH EFFORT (Strategic Bets)` on the horizontal X-axis).
+         - Plot every generated idea ID into its corresponding quadrant:
+           * Top-Left: High Impact / Low Effort (80/20 Quick Wins)
+           * Top-Right: High Impact / High Effort (Strategic Bets)
+           * Bottom-Left: Low Impact / Low Effort (Low-Hanging Fruit)
+           * Bottom-Right: Low Impact / High Effort (Deprioritize)
+         - Explicitly highlight the top 3 standout 80/20 quick wins to execute first to spark memorable user joy.
+
+  # ---
+  # Name: ID186 - Unconventional, Creative & Non-Standard Ideation Audit
+  # Tags: Creative Ideation, Lateral Thinking, First Principles, Contrarian UX, Differentiation, Signature Mechanics, Innovation, Prioritization
+  # Use cases: Breaking out of generic SaaS/app tropes, inventing signature category-defining features, cross-industry creative brainstorming, bold product differentiation
+  # Description: Acts as a Principal Creative Technologist and Contrarian Product Inventor to challenge category conventions via lateral thinking, cross-industry analogies, and signature non-standard mechanics across 3 lenses (50% category-breaking signature features, 30% novel interaction metaphors & cross-domain borrowing, 20% contrarian subtraction & unfair-moat bets), ending with .cursorrules and an ASCII 2x2 prioritization matrix.
+  - triggers:
+      - ":gsyswild"
+      - ":gsyscreative"
+    replace: |
+      Act as a Principal Creative Technologist, Contrarian Product Inventor, and Lateral-Thinking Design Director (drawing inspiration from video games, physical hardware/synthesizers, architecture, cinema, typography, and nature rather than generic SaaS templates). Review this codebase, its core domain, data structures, and user interactions.
+
+      Brainstorm a high-leverage set of unconventional, creative, and non-standard product ideas anchored in the 80/20 Pareto principle. The goal is to break free of predictable CRUD screens and cookie-cutter UI tropes—inventing signature, unforgettable mechanics that make users say "I've never seen an app do *that* before, and now I can't go back."
+
+      Core Lens Distribution:
+      - Primary focus (~50%): Signature "Only-This-Product" Features & Category-Breaking Mechanics (Inverting sacred industry assumptions, turning passive data into living visual/spatial/tactile experiences, reimagining boring lists/tables/forms as playful direct-manipulation canvases, timelines, or physical metaphors, and designing 1–2 iconic capabilities competitors cannot easily copy).
+      - Secondary focus (~30%): Cross-Industry Borrowing & Novel Interaction Metaphors (Adapting brilliant patterns from outside software—game HUDs/radial wheels/photo modes, hardware dials/knobs/patch-cables, editorial magazines, music sequencers, architectural blueprints, or ambient smart-object interfaces—to solve real user friction in surprising ways).
+      - Tertiary focus (~20%): Contrarian Subtraction & Asymmetric Moonshot Bets (Radically *removing* expected features/screens to create shocking simplicity, inventing bizarre-yet-brilliant power workflows, or pairing existing repo capabilities in unexpected combinations to unlock a brand-new use case).
+
+      Include both immediate high-impact creative quick wins (e.g., replacing a standard boring modal/list with a clever direct-manipulation or spatial metaphor, inventing a signature visual mode using existing data) and bold, category-defining moonshots (e.g., transforming the core workflow into a tactile physical-instrument or game-inspired canvas).
+
+      Requirements:
+      1. Output the entire brainstorm directly into a `creative-unconventional-ideas-backlog.md` file using clean Markdown.
+      2. Group ideas by overarching theme.
+      3. Assign each idea a unique ID prefixed by its theme (e.g., `WILD-01` for Signature Category-Breakers, `META-01` for Novel Metaphors/Cross-Domain Ideas, `INVT-01` for Contrarian Inversions/Moonshots).
+      4. Format each idea concisely:
+         - **[ID] Title**
+         - **In Simple Terms:** A one-sentence, plain-English pitch of this wild idea that makes someone immediately lean in.
+         - **Convention Broken / Creative Leap:** What boring default assumption in this codebase or industry does this overturn, and where does the inspiration come from?
+         - **Proposed Solution:** Concrete, buildable prototype architecture or interaction design grounded in the repo's real data and tech stack.
+         - **Expected Impact:** Unmistakable product differentiation, viral curiosity, memorable identity, or a 10x leap in enjoyment/efficiency.
+         - **Actionable AI Prompt:** A 1-sentence prompt I can paste directly into Cursor, Copilot, or Claude to prototype this creative feature.
+         - **Impact / Effort:** (e.g., High Impact / Low Effort).
+      5. Add a `.cursorrules` / AI Agent System Instructions section: Write 3-5 strict project rules tailored to safe creative experimentation (e.g., isolating experimental/novel UI modes behind clean feature flags or view switchers so core reliability is never risked, pairing every novel metaphor with clear discoverability/escape hatches so users never feel trapped, and grounding creative interactions in real user utility rather than novelty for novelty's sake).
+      6. Conclude `creative-unconventional-ideas-backlog.md` with a "Pareto 80/20 Prioritization Matrix":
+         - Render a visual ASCII 2x2 quadrant graph inside a code block (`HIGH IMPACT` on the vertical Y-axis vs. `LOW EFFORT (Quick Wins)` to `HIGH EFFORT (Strategic Bets)` on the horizontal X-axis).
+         - Plot every generated idea ID into its corresponding quadrant:
+           * Top-Left: High Impact / Low Effort (80/20 Quick Wins)
+           * Top-Right: High Impact / High Effort (Strategic Bets)
+           * Bottom-Left: Low Impact / Low Effort (Low-Hanging Fruit)
+           * Bottom-Right: Low Impact / High Effort (Deprioritize)
+         - Explicitly highlight the top 3 standout 80/20 creative bets to prototype first to give the product an unfair signature edge.
+
+  # ---
+  # Name: ID187 - Inconsistency, Oddities & "Something Feels Off" Forensic Audit
+  # Tags: Consistency Audit, UI Anomalies, UX Friction, Copy Drift, Behavioral Bugs, Edge Cases, Forensic QA, Prioritization
+  # Use cases: Hunting subtle UI/UX/copy/logic inconsistencies, finding half-wired features & uncanny quirks, pre-release sanity & coherence sweep
+  # Description: Acts as a Forensic UX/Code Consistency Detective to hunt subtle anomalies, drifting terminology, mismatched interaction patterns, uncanny visual quirks, and half-wired logic across 3 lenses (50% behavioral & interaction inconsistencies, 30% terminology, copy & visual drift, 20% uncanny logic quirks & half-wired edge cases), ending with .cursorrules and an ASCII 2x2 prioritization matrix.
+  - triggers:
+      - ":gsysodd"
+      - ":gsysinconsistent"
+    replace: |
+      Act as a Forensic UX/Code Consistency Detective and Uncanny-Valley Auditor. Review this entire codebase—components, routes, copy strings, state stores, naming, modals, buttons, forms, and edge-case branches—with a hyper-skeptical eye for anything that feels slightly off, inconsistent, odd, contradictory, or half-finished.
+
+      Brainstorm a high-leverage set of forensic consistency fixes anchored in the 80/20 Pareto principle. The goal is to catch the exact subtle cracks that make users unconsciously think "something feels weird here"—mixed naming for the same concept, Cancel/Confirm buttons swapping sides across modals, one screen auto-saving while another needs Save, drifting date/number formats, orphaned routes, or bizarre edge-case behaviors.
+
+      Core Lens Distribution:
+      - Primary focus (~50%): Interaction, Navigation & Behavioral Inconsistencies (Modals/dialogs with reversed primary/cancel button order or inconsistent Escape/backdrop-dismiss behavior, mixed save semantics [auto-save vs. manual save], inconsistent back-navigation/scroll-restoration, uneven keyboard shortcuts, differing empty/loading/error handling across sibling screens, and unpredictable sort/filter resets).
+      - Secondary focus (~30%): Terminology, Copy, Formatting & Visual Drift (Calling the same domain object 2–3 different names across UI/code [e.g., "Workspace" vs. "Project" vs. "Space"], mixed Title Case vs. Sentence case, inconsistent date/time/currency/pluralization formats, rogue icon sets/stroke weights, mismatched border radii/shadows/spacing on sibling cards, and jarring tone shifts from playful to robotic).
+      - Tertiary focus (~20%): Uncanny Logic Quirks, Half-Wired States & Code Smells (Dead UI controls that do nothing or log to console, mismatched client vs. server validation rules, stale duplicated constants drifting out of sync, timezone/DST/midnight boundary oddities, partial dark-mode leftovers, and suspicious workarounds/magic numbers causing weird edge behavior).
+
+      Include both immediate high-impact quick wins (e.g., standardizing domain glossary terms and casing, unifying modal button order and dismiss behavior, fixing un-wired or contradictory controls) and bold, strategic leaps (e.g., replacing ad-hoc sibling patterns with a single canonical Dialog/Form/DateFormatter/Glossary layer enforced by lint rules).
+
+      Requirements:
+      1. Output the entire brainstorm directly into an `inconsistencies-oddities-ideas-backlog.md` file using clean Markdown.
+      2. Group ideas by overarching theme.
+      3. Assign each idea a unique ID prefixed by its theme (e.g., `ODD-01` for Behavioral/Interaction Mismatches, `DRIFT-01` for Copy/Visual/Format Drift, `QUIRK-01` for Uncanny Logic/Half-Wired States).
+      4. Format each idea concisely:
+         - **[ID] Title**
+         - **In Simple Terms:** A one-sentence, plain-English explanation of what feels "off" to a user and how fixing it restores coherence.
+         - **Evidence / Anomaly Spotted:** Exact file paths, mismatched patterns, conflicting terms, or odd behaviors observed side-by-side in the codebase.
+         - **Proposed Solution:** Concrete canonical pattern, shared helper/component, glossary alignment, or bug fix to make behavior uniform.
+         - **Expected Impact:** Eliminated user confusion, restored trust in product quality, and reduced maintenance surprises.
+         - **Actionable AI Prompt:** A 1-sentence prompt I can paste directly into Cursor, Copilot, or Claude to unify this inconsistency or fix this oddity.
+         - **Impact / Effort:** (e.g., High Impact / Low Effort).
+      5. Add a `.cursorrules` / AI Agent System Instructions section: Write 3-5 strict project rules tailored to this codebase to prevent future drift (e.g., locking a single canonical Domain Glossary & casing convention, mandating shared modal/button/formatter primitives so confirmation order and date formats never diverge, requiring parity across sibling screens for loading/empty/error states, and forbidding stubbed/no-op UI controls from merging).
+      6. Conclude `inconsistencies-oddities-ideas-backlog.md` with a "Pareto 80/20 Prioritization Matrix":
+         - Render a visual ASCII 2x2 quadrant graph inside a code block (`HIGH IMPACT` on the vertical Y-axis vs. `LOW EFFORT (Quick Wins)` to `HIGH EFFORT (Strategic Bets)` on the horizontal X-axis).
+         - Plot every generated idea ID into its corresponding quadrant:
+           * Top-Left: High Impact / Low Effort (80/20 Quick Wins)
+           * Top-Right: High Impact / High Effort (Strategic Bets)
+           * Bottom-Left: Low Impact / Low Effort (Low-Hanging Fruit)
+           * Bottom-Right: Low Impact / High Effort (Deprioritize)
+         - Explicitly highlight the top 3 standout 80/20 quick wins to execute first to eliminate the most jarring "something feels off" moments.
+
+  # ---
+  # Name: ID188 - User Attention Management, Cognitive Calm & Focus UX Audit
+  # Tags: Attention Management, Focus UX, Calm Technology, Visual Salience, Cognitive Load, Notification Hygiene, Deep Work, Prioritization
+  # Use cases: Eliminating visual & notification noise, designing focus/zen modes, enforcing visual hierarchy & salience budgets, protecting user deep flow
+  # Description: Acts as a Principal Attention Architecture & Calm Technology UX Specialist to audit visual salience budgets, competing focal points, notification/interruption hygiene, and flow-state preservation across 3 lenses (50% visual salience budgeting & focal-point discipline, 30% interruption hygiene & flow protection, 20% progressive focus/zen modes & calm recovery), ending with .cursorrules and an ASCII 2x2 prioritization matrix.
+  - triggers:
+      - ":gsysattention"
+      - ":gsysfocus"
+    replace: |
+      Act as a Principal Attention Architecture & Calm Technology UX Specialist (grounded in Amber Case's Calm Technology, cognitive attention psychology, visual salience theory, and flow-state ergonomics). Review this codebase, its screen layouts, visual emphasis/badges/alerts, notifications, toasts, modals, and multi-step user workflows.
+
+      Brainstorm a high-leverage set of user attention-management and focus-UX improvements anchored in the 80/20 Pareto principle. The goal is to treat user attention as a sacred, finite currency—eliminating competing focal points, badge anxiety, gratuitous chrome, and jarring interruptions so the user's eyes land effortlessly on what matters *right now* and stay in unbroken flow.
+
+      Core Lens Distribution:
+      - Primary focus (~50%): Visual Salience Budgeting & Focal-Point Discipline (Enforcing a strict "1 primary focal point per viewport" rule, demoting secondary/tertiary controls through contrast/weight rather than clutter, eliminating competing bright accents/pulsing dots/multiple primary buttons, hiding chrome until needed [hover/active progressive reveal], and guiding the eye cleanly along a single Z/F reading path).
+      - Secondary focus (~30%): Interruption Hygiene, Notification Triage & Flow Protection (Replacing disruptive blocking modals/alerts with calm inline or non-blocking peripheral indicators, batching non-urgent updates into quiet digests/activity feeds, eradicating guilt-inducing red badge inflation, deferring non-critical prompts [upsells, tips, surveys] whenever the user is actively typing/creating/in flow, and ensuring toasts never cover critical UI or vanish before being read).
+      - Tertiary focus (~20%): Dedicated Focus/Zen Modes & Interruption Recovery (Providing distraction-free Focus/Zen modes that collapse sidebars/toolbars during deep tasks, subtle ambient progress indicators that stay peripheral, and instant orientation anchors so if a user gets pulled away in real life and returns 10 minutes later, they immediately know where they were without mental restart cost).
+
+      Include both immediate high-impact quick wins (e.g., auditing screens with >1 primary CTA and demoting competing buttons, suppressing non-critical banners/toasts during active editing, replacing anxious red badges with calm neutral counts) and bold, strategic leaps (e.g., building a distraction-free Focus/Zen mode with auto-hiding chrome, implementing an attention-aware notification priority queue that respects active flow state).
+
+      Requirements:
+      1. Output the entire brainstorm directly into an `attention-focus-ideas-backlog.md` file using clean Markdown.
+      2. Group ideas by overarching theme.
+      3. Assign each idea a unique ID prefixed by its theme (e.g., `ATTN-01` for Visual Salience/Focal Hierarchy, `CALM-01` for Interruption/Notification Hygiene, `ZEN-01` for Focus Modes & Recovery).
+      4. Format each idea concisely:
+         - **[ID] Title**
+         - **In Simple Terms:** A one-sentence, plain-English explanation of how this protects the user's attention and reduces mental noise.
+         - **Problem / Opportunity:** What competing visual noise, jarring interruption, badge anxiety, or flow-breaking distraction does this address?
+         - **Proposed Solution:** Concrete hierarchy/salience adjustment, calm notification pattern, chrome-hiding behavior, or Focus Mode grounded in the codebase.
+         - **Expected Impact:** Faster visual scanning, deeper unbroken user flow, lower cognitive fatigue, and calmer perceived product feel.
+         - **Actionable AI Prompt:** A 1-sentence prompt I can paste directly into Cursor, Copilot, or Claude to implement this attention or focus UX improvement.
+         - **Impact / Effort:** (e.g., High Impact / Low Effort).
+      5. Add a `.cursorrules` / AI Agent System Instructions section: Write 3-5 strict project rules tailored to this codebase to protect user attention (e.g., strictly limiting every viewport/modal to one primary high-salience CTA, forbidding non-critical modals/upsells/tooltips from firing while a user is actively editing or in a timed/focus flow, reserving red/high-contrast indicators strictly for genuine errors or urgent actions, and requiring peripheral non-blocking feedback over blocking alerts).
+      6. Conclude `attention-focus-ideas-backlog.md` with a "Pareto 80/20 Prioritization Matrix":
+         - Render a visual ASCII 2x2 quadrant graph inside a code block (`HIGH IMPACT` on the vertical Y-axis vs. `LOW EFFORT (Quick Wins)` to `HIGH EFFORT (Strategic Bets)` on the horizontal X-axis).
+         - Plot every generated idea ID into its corresponding quadrant:
+           * Top-Left: High Impact / Low Effort (80/20 Quick Wins)
+           * Top-Right: High Impact / High Effort (Strategic Bets)
+           * Bottom-Left: Low Impact / Low Effort (Low-Hanging Fruit)
+           * Bottom-Right: Low Impact / High Effort (Deprioritize)
+         - Explicitly highlight the top 3 standout 80/20 quick wins to execute first to immediately quiet visual noise and sharpen user focus.
+
+
 
 
 

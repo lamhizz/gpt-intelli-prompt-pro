@@ -1,7 +1,7 @@
 # Lens Routing & Sub-Agent Pod Matrix
 
 Use this routing matrix during **Phase 0 (Reconnaissance)** to decide which of
-the 35 audit lenses apply to the target repository and how to group them into
+the 51 audit lenses apply to the target repository and how to group them into
 parallel specialist pods.
 
 > **Principle:** Activate every lens that genuinely fits the codebase; skip
@@ -12,19 +12,21 @@ parallel specialist pods.
 
 ## 1. Specialist Pod Architecture
 
-Group active lenses into **up to 7 parallel pods** so each sub-agent stays
+Group active lenses into **up to 9 parallel pods** so each sub-agent stays
 focused on one coherent reference file and inspects the most relevant part of
 the codebase:
 
 | Pod | Role Title | Reference File | Contained Lenses | When to Activate |
 | :--- | :--- | :--- | :--- | :--- |
-| **Pod 1** | Architecture & DevEx Auditor | `references/lenses/core-architecture.md` | `:gsysarchitect`, `:gsysrefactor`, `:gsysfsd`, `:gsyscontext` | **Always** (universal). Skip `:gsysfsd` on tiny single-file scripts or pure backend CLIs where feature-slicing doesn't fit. |
+| **Pod 1** | Architecture, Release-Proofing & Tooling Auditor | `references/lenses/core-architecture.md` | `:gsysarchitect`, `:gsysrefactor`, `:gsysfsd`, `:gsyscontext`, `:gsyscompat` (`:gsysreleaseproof`), `:gsystools` (`:gsyspipelines`) | **Always** (universal). Skip `:gsysfsd` on tiny single-file scripts or pure backend CLIs where feature-slicing doesn't fit. |
 | **Pod 2** | Security & Quality Auditor | `references/lenses/security-quality.md` | `:gsyssecurity`, `:gsysqa`, `:gsysaitest` | **Always** (universal). |
 | **Pod 3** | Product, UX & Visual Auditor | `references/lenses/ux-product-design.md` | `:gsysuxui`, `:gsysvisual`, `:gsysuxflows` (`:gsysjourneys`), `:gsysonboarding` (`:gsysftue`), `:gsysfriction`, `:gsysaccess`, `:gsysmotion`, `:gsysucd` (`:gsysusercentric`) | Any repo with a **user-facing UI** (web app, mobile app, desktop app, browser extension popup/options). Split into **Pod 3A (UX/UCD/Flows/Onboarding/Friction)** and **Pod 3B (Visual/A11y/Motion)** in `deep` mode or large UI repos. |
 | **Pod 4** | Web Performance, Growth & Offline Auditor | `references/lenses/web-performance-growth.md` | `:gsysperformance`, `:gsysseo`, `:gsysanalytics`, `:gsysoffline` | Activate per-signal: `:gsysperformance` for any web/client UI; `:gsysseo` for public websites/SSR/SSG/marketing pages; `:gsysanalytics` when telemetry/events or growth funnels exist; `:gsysoffline` for PWAs, mobile apps, local-first apps, or apps using IndexedDB/SQLite/Service Workers. |
 | **Pod 5** | Backend, Data & DevOps Auditor | `references/lenses/backend-data-cloud.md` | `:gsysbackend`, `:gsysdata`, `:gsysdevops` | Activate per-signal: `:gsysbackend` if API routes/servers exist; `:gsysdata` if SQL/ORM/NoSQL/schema/migrations exist; `:gsysdevops` if Docker, K8s, Terraform, cloud configs, or deployment pipelines exist. |
 | **Pod 6** | Stack & AI Specialist Auditor | `references/lenses/specialized-stacks.md` *(Section A)* | `:gsysredux`, `:gsysfastapi`, `:gsysmonorepo`, `:gsysagent` | Activate **strictly by repo signal** (see Section 2). |
-| **Pod 7** | Platform & Compute Specialist Auditor | `references/lenses/specialized-stacks.md` *(Section B)* | `:gcapacitor`, `:gsysapple`, `:gsysandroid`, `:gsysextension`, `:gsyswasm`, `:gsyswebgl` (`:gsysfx`), `:gsys-apple-sensors`, `:gsys-apple-intelligence`, `:gsys-apple-surfaces` | Activate **strictly by repo signal** (see Section 2). |
+| **Pod 7** | Platform & Compute Specialist Auditor | `references/lenses/specialized-stacks.md` *(Section B)* | `:gsyscapacitor`, `:gsysapple`, `:gsysandroid`, `:gsysextension`, `:gsyswasm`, `:gsyswebgl` (`:gsysfx`), `:gsys-apple-sensors`, `:gsys-apple-intelligence`, `:gsys-apple-surfaces` | Activate **strictly by repo signal** (see Section 2). |
+| **Pod 8** | Growth, Monetization & Retention Auditor | `references/lenses/growth-monetization-retention.md` | `:gsysgamify` (`:gsysgame`), `:gsysmonetize` (`:gsysgtm`), `:gsysretain` (`:gsyslifecycle`), `:gsysfeedback` (`:gsysreviews`), `:gsysvip` (`:gsysluxury`), `:gsysshare` (`:gsysreferral`) | Activate per-signal for end-user/consumer/SaaS apps with monetization, retention, sharing, reviews, or VIP positioning. |
+| **Pod 9** | Craft, Personalization, Sound & Creative Edge Auditor | `references/lenses/craft-personalization-delight.md` | `:gsyssettings`, `:gsyspersonalize` (`:gsyscustomize`), `:gsyssound` (`:gsysaudio`), `:gsyspolish` (`:gsysdetail`), `:gsysdelight` (`:gsyseaster`), `:gsyswild` (`:gsyscreative`), `:gsysodd` (`:gsysinconsistent`), `:gsysattention` (`:gsysfocus`) | Activate per-signal for user-facing products. Split into **Pod 9A (Settings/Personalization/Attention/Oddities)** and **Pod 9B (Polish/Sound/Delight/Creative)** in `deep` mode if 5+ lenses are active. |
 
 *Note: If a pod has 0 active lenses after signal detection, do NOT spawn that pod. If Pod 6 and Pod 7 only have 1 active lens each, you may combine them into a single Specialist Pod.*
 
@@ -32,7 +34,7 @@ the codebase:
 
 ## 2. Numbered Interactive Menu & Signal Detection Table
 
-Every lens has a fixed menu number (`[1]`–`[35]`). During **Phase 0.5**, present
+Every lens has a fixed menu number (`[1]`–`[51]`). During **Phase 0.5**, present
 the menu using these exact numbers and mark every lens matched by repo signals
 with `★`.
 
@@ -48,8 +50,8 @@ with `★`.
 - **`[Q]` Quick 80/20 Scan:** Core 3 pods only (fastest)
 - **`[A]` All Applicable (Deep):** Every relevant lens at max depth
 
-**Architecture & DevEx (Pod 1):**
-`[1]` Architecture (`:gsysarchitect`) | `[2]` Refactor & Tech Debt (`:gsysrefactor`) | `[3]` Feature-Sliced Design (`:gsysfsd`) | `[4]` Agent Context & ADRs (`:gsyscontext`)
+**Architecture, Release-Proofing & Tooling (Pod 1):**
+`[1]` Architecture (`:gsysarchitect`) | `[2]` Refactor & Tech Debt (`:gsysrefactor`) | `[3]` Feature-Sliced Design (`:gsysfsd`) | `[4]` Agent Context & ADRs (`:gsyscontext`) | `[36]` Update Compatibility & Release-Proofing (`:gsyscompat`) | `[37]` Dev Pipelines, CLI & Utilities (`:gsystools`)
 
 **Security & Quality (Pod 2):**
 `[5]` App Security (`:gsyssecurity`) | `[6]` QA & CI/CD (`:gsysqa`) | `[7]` AI-Native TDD Harness (`:gsysaitest`)
@@ -67,7 +69,13 @@ with `★`.
 `[22]` Redux Toolkit (`:gsysredux`) | `[23]` FastAPI & Async Python (`:gsysfastapi`) | `[24]` Monorepo / Turborepo (`:gsysmonorepo`) | `[25]` AI Systems, RAG & LLMs (`:gsysagent`)
 
 **Platform & Compute Specialists (Pod 7):**
-`[26]` Capacitor Cross-Platform (`:gcapacitor`) | `[27]` iOS & App Store (`:gsysapple`) | `[28]` Android & Play Store (`:gsysandroid`) | `[29]` Browser Extension MV3 (`:gsysextension`) | `[30]` WebAssembly (`:gsyswasm`) | `[31]` WebGL & Shaders (`:gsyswebgl`) | `[32]` Apple Sensors, Radio & Audio (`:gsys-apple-sensors`) | `[33]` Apple On-Device AI & Vision (`:gsys-apple-intelligence`) | `[34]` Apple Widgets & OS Surfaces (`:gsys-apple-surfaces`)
+`[26]` Capacitor Cross-Platform (`:gsyscapacitor`) | `[27]` iOS & App Store (`:gsysapple`) | `[28]` Android & Play Store (`:gsysandroid`) | `[29]` Browser Extension MV3 (`:gsysextension`) | `[30]` WebAssembly (`:gsyswasm`) | `[31]` WebGL & Shaders (`:gsyswebgl`) | `[32]` Apple Sensors, Radio & Audio (`:gsys-apple-sensors`) | `[33]` Apple On-Device AI & Vision (`:gsys-apple-intelligence`) | `[34]` Apple Widgets & OS Surfaces (`:gsys-apple-surfaces`)
+
+**Growth, Monetization & Retention (Pod 8):**
+`[38]` Gamification & Loops (`:gsysgamify`) | `[39]` Monetization & GTM (`:gsysmonetize`) | `[40]` Return, Lifecycle & Retention (`:gsysretain`) | `[41]` Feedback & Reviews (`:gsysfeedback`) | `[42]` VIP & Exclusive Experience (`:gsysvip`) | `[43]` Organic Share & Referrals (`:gsysshare`)
+
+**Craft, Personalization, Sound & Creative Edge (Pod 9):**
+`[44]` Settings & Preferences (`:gsyssettings`) | `[45]` Personalization & Customization (`:gsyspersonalize`) | `[46]` UI Sound & Audio Ergonomics (`:gsyssound`) | `[47]` Micro-Polish & Detailing (`:gsyspolish`) | `[48]` Easter Eggs & Delights (`:gsysdelight`) | `[49]` Unconventional & Creative (`:gsyswild`) | `[50]` Inconsistencies & Oddities (`:gsysodd`) | `[51]` Attention Management & Focus UX (`:gsysattention`)
 
 > *(Mark matched lenses inline with `★`, e.g., `[8] ★ UX/UI`)*
 >
@@ -105,7 +113,7 @@ Check these concrete repository signals during Phase 0:
 | **23** | **FastAPI & Async Python** | `:gsysfastapi` | `FAST`, `PYD`, `ASYNC`, `TOOL` | `fastapi`, `pydantic`, `uvicorn`, `starlette`, or `sqlalchemy` in `pyproject.toml`/`requirements.txt`. |
 | **24** | **Monorepo Architecture** | `:gsysmonorepo` | `MONO`, `PKG`, `TURBO` | `turbo.json`, `nx.json`, `pnpm-workspace.yaml`, `lerna.json`, or `workspaces` in `package.json`. |
 | **25** | **AI Systems, RAG & LLMs** | `:gsysagent` | `RAG`, `PRMPT`, `AGENT`, `LLMOPS` | `openai`, `@google/genai`, `anthropic`, `ai` (Vercel AI SDK), `langchain`, `llamaindex`, vector DBs, or prompt templates. |
-| **26** | **Capacitor Cross-Platform** | `:gcapacitor` | `CAP`, `MOBUI`, `CAPBLD` | `@capacitor/core`, `capacitor.config.*`, or hybrid web-to-mobile wrapper setup. |
+| **26** | **Capacitor Cross-Platform** | `:gsyscapacitor` | `CAP`, `MOBUI`, `CAPBLD` | `@capacitor/core`, `capacitor.config.*`, or hybrid web-to-mobile wrapper setup. |
 | **27** | **iOS & App Store Readiness** | `:gsysapple` | `IOSUX`, `REJV`, `APL` | `ios/` directory, `Info.plist`, Xcode project, SwiftUI, or Capacitor targeting iOS. |
 | **28** | **Android & Play Store** | `:gsysandroid` | `DROID`, `PLAY`, `MD3` | `android/` directory, `AndroidManifest.xml`, Gradle, Kotlin, or Capacitor targeting Android. |
 | **29** | **Browser Extension (MV3)** | `:gsysextension` | `MV3`, `MSG`, `DOM`, `EXTSEC` | `manifest.json` with `manifest_version`, `chrome.*` / `browser.*` APIs, content scripts, or background service workers. |
@@ -115,6 +123,22 @@ Check these concrete repository signals during Phase 0:
 | **33** | **Apple On-Device AI & Vision** | `:gsys-apple-intelligence` / `:gsysappleai` | `FM`, `ML`, `VIS`, `NLP` | `ios/` or Apple Swift targets using `FoundationModels`, `CoreML` (`.mlpackage`), `Vision`, `VisionKit`, `Speech`, `NaturalLanguage`, `Translation`, `WritingTools`, or `ImagePlayground`. |
 | **34** | **Apple Widgets & OS Surfaces** | `:gsys-apple-surfaces` / `:gsysapplesurfaces` | `WDG`, `LIVE`, `INTENT`, `EXT` | `ios/` or Apple targets with `WidgetKit`, `ActivityKit` (Live Activities / Dynamic Island), `ControlWidget`, `AppIntents`, `CoreSpotlight`, App Groups, Share/Action/Notification Extensions, or App Clips. |
 | **35** | **User-Centric Design (UCD)** | `:gsysucd` / `:gsysusercentric` | `UCD`, `IA`, `AGENCY`, `VAL` | Any user-facing product, web/mobile/desktop UI, forms, workflows, or navigation where human mental models, JTBD, user agency, or usability validation apply. |
+| **36** | **Update Compatibility & Release-Proofing** | `:gsyscompat` / `:gsysreleaseproof` | `MIGR`, `VERS`, `UPG` | Any app with persisted user state (`localStorage`, IndexedDB, SQLite, DB migrations, config files), versioned APIs, or shipped client releases. |
+| **37** | **Dev Pipelines, CLI & Utilities** | `:gsystools` / `:gsyspipelines` | `AUTO`, `UTIL`, `CLI` | Any repo with build/asset/release scripts (`package.json` scripts, Makefile, `scripts/`, CI workflows) or manual dev/QA setup steps. |
+| **38** | **Gamification & Progression** | `:gsysgamify` / `:gsysgame` | `PROG`, `LOOP`, `REWD` | Consumer, learning, productivity, habit, fitness, or repeat-action apps where milestones, mastery, quests, or streaks increase engagement. |
+| **39** | **Monetization & GTM** | `:gsysmonetize` / `:gsysgtm` | `PAY`, `GTM`, `ENT` | Commercial/SaaS/mobile products with pricing pages, Stripe/StoreKit/RevenueCat/IAP, feature gating, trials, or launch/GTM goals. |
+| **40** | **Return, Lifecycle & Retention** | `:gsysretain` / `:gsyslifecycle` | `RET`, `LIFE`, `CHURN` | Multi-session products where repeat usage, session continuity, reminders/notifications, digests, or dormancy reactivation matter. |
+| **41** | **Feedback & Reviews** | `:gsysfeedback` / `:gsysreviews` | `REV`, `VOC`, `TRIAGE` | End-user mobile/web/extension products targeting App Store/Play/Chrome Store ratings or continuous in-app user feedback. |
+| **42** | **VIP & Exclusive Experience** | `:gsysvip` / `:gsysluxury` | `LUX`, `CONC`, `VIP` | Premium, luxury, executive, prosumer, or high-willingness-to-pay apps aiming for quiet-luxury craftsmanship and concierge discretion. |
+| **43** | **Organic Share & Referrals** | `:gsysshare` / `:gsysreferral` | `SHARE`, `VIRAL`, `DIST` | Products creating shareable outputs, summaries, cards, public links, or collaborative/referral growth loops. |
+| **44** | **Settings & Preferences** | `:gsyssettings` | `SETIA`, `PREF`, `CONF` | Any app with a Settings/Preferences screen, user configuration store, account options, or data backup/reset controls. |
+| **45** | **Personalization & Customization** | `:gsyspersonalize` / `:gsyscustomize` | `CUST`, `ADAPT`, `IDENT` | Interactive apps where themes, density, saved views, pinned shortcuts, workspace presets, or remembered defaults boost ownership. |
+| **46** | **UI Sound & Audio Ergonomics** | `:gsyssound` / `:gsysaudio` | `SND`, `AUDIO`, `ERGO` | Tactile mobile/desktop/web apps, games, creative tools, or apps using Web Audio / CoreAudio / haptics where subtle sonic feedback elevates feel. |
+| **47** | **Micro-Polish & Detailing** | `:gsyspolish` / `:gsysdetail` | `STATE`, `CRAFT`, `FIN` | Any user-facing UI ready for pre-launch finishing, optical/typography polish, micro-state completeness, and dark/light parity. |
+| **48** | **Easter Eggs & Delights** | `:gsysdelight` / `:gsyseaster` | `EGG`, `JOY`, `SOUL` | Consumer or brand-driven products looking for discoverable Easter eggs, milestone warmth, and memorable cult-favorite personality. |
+| **49** | **Unconventional & Creative** | `:gsyswild` / `:gsyscreative` | `WILD`, `META`, `INVT` | Product ideation passes seeking bold differentiation, lateral-thinking metaphors, and signature category-breaking mechanics. |
+| **50** | **Inconsistencies & Oddities** | `:gsysodd` / `:gsysinconsistent` | `ODD`, `DRIFT`, `QUIRK` | **Always applicable** on multi-screen/multi-module repos to catch copy drift, mismatched interaction patterns, and half-wired states. |
+| **51** | **Attention Management & Focus UX** | `:gsysattention` / `:gsysfocus` | `ATTN`, `CALM`, `ZEN` | Any user-facing app with dashboards, notifications, badges, modals, or deep-work/creation workflows needing calm visual hierarchy. |
 
 ---
 

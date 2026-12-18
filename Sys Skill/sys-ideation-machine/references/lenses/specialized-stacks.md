@@ -80,7 +80,7 @@ exists in the repo (or was explicitly requested by the user).
 
 ## Section B — Platform & Compute Specialists (Pod 7)
 
-### Lens B1: `:gcapacitor` (ID149) — Cross-Platform Capacitor & Mobile Architecture
+### Lens B1: `:gsyscapacitor` (ID149) — Cross-Platform Capacitor & Mobile Architecture
 - **Persona:** Principal Mobile Architect and Cross-Platform (Capacitor) Expert.
 - **Core Lens Distribution:**
   - **Primary (~50%) — Capacitor Plugin Architecture & API Abstraction:**
